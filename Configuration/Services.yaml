@@ -4,3 +4,9 @@ services:
       - name: event.listener
         identifier: 'jfmulticontentCodeListener'
         event: TYPO3\CMS\Backend\View\Event\PageContentPreviewRenderingEvent
+
+  tx_jfmulticontent_pi1:
+    class: tx_jfmulticontent_pi1
+    public: true
+    autowire: true
+    shared: false
