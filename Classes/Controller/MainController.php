@@ -27,6 +27,9 @@ namespace JambageCom\Jfmulticontent\Controller;
  *  This copyright notice MUST APPEAR in all copies of the script!
  ***************************************************************/
 
+use JambageCom\Jfmulticontent\Hooks\MultiPageRenderer;
+use JambageCom\Jfmulticontent\Service\FlexFormConfigService;
+use JambageCom\Jfmulticontent\Service\StyleAssetConfigurator;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Log\LoggerInterface;
 use Quellenform\LibJquery\Hooks\PageRendererHook;
@@ -38,32 +41,31 @@ use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Database\Query\Restriction\FrontendRestrictionContainer;
 use TYPO3\CMS\Core\Domain\Repository\PageRepository;
-use TYPO3\CMS\Core\Http\NormalizedParams;
+use TYPO3\CMS\Core\Localization\LanguageService;
+use TYPO3\CMS\Core\Localization\LanguageServiceFactory;
 use TYPO3\CMS\Core\Log\LogManager;
 use TYPO3\CMS\Core\Service\MarkerBasedTemplateService;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer;
-use JambageCom\Div2007\Compatibility\AbstractPlugin;
-use JambageCom\Jfmulticontent\Hooks\MultiPageRenderer;
 
 /**
  * Plugin 'Multiple Content' for the 'jfmulticontent' extension.
  *
  * @author     Juergen Furrer <juergen.furrer@gmail.com>
  */
-class MainController extends AbstractPlugin
+class MainController
 {
     private const PLUGIN_CTYPE = 'jfmulticontent_plugin';
+    private const LL_PREFIX = 'LLL:EXT:jfmulticontent/Resources/Private/Language/Pi1/locallang.xlf:';
 
-    public $prefixId = 'tx_jfmulticontent_pi1';
-    public $extKey = 'jfmulticontent';
-    public $pi_checkCHash = true;
-    public $conf = [];
+    public string $extKey = 'jfmulticontent';
 
     /**
      * @var array<string, mixed>
      */
-    private array $lConf = [];
+    public array $conf = [];
+
+    public ?ContentObjectRenderer $cObj = null;
 
     /**
      * @var array<string, mixed>
@@ -122,13 +124,8 @@ class MainController extends AbstractPlugin
      */
     private array $content_id = [];
 
-    /**
-     * @var array<string, mixed>
-     */
-    private array $piFlexForm = [];
-
-    private ?MultiPageRenderer $pagerenderer = null;
     private ?ServerRequestInterface $currentRequest = null;
+    private ?LanguageService $languageService = null;
 
     /**
      * The main method of the PlugIn.
@@ -141,39 +138,42 @@ class MainController extends AbstractPlugin
         array $conf,
         ServerRequestInterface $request,
     ): string {
-        $this->content = $content;
         $this->conf = $conf;
         $this->currentRequest = $request;
-        $this->pi_setPiVarDefaults();
-        $this->pi_loadLL('LLL:EXT:' . $this->extKey . '/Resources/Private/Language/Pi1/locallang.xlf');
+        $this->cObj = $request->getAttribute('currentContentObject')
+            ?? GeneralUtility::makeInstance(ContentObjectRenderer::class);
+
+        $siteLanguage = $request->getAttribute('language');
+        if ($siteLanguage !== null) {
+            $this->languageService = GeneralUtility::makeInstance(LanguageServiceFactory::class)
+                ->createFromSiteLanguage($siteLanguage);
+        }
 
         $context = GeneralUtility::makeInstance(Context::class);
         /** @var LanguageAspect $languageAspect */
         $languageAspect = $context->getAspect('language');
         $versioningWorkspaceId = (int)$context->getPropertyFromAspect('workspace', 'id');
         $pageRepository = $this->getPageRepository();
-        $this->setFlexFormData();
         $jQueryAvailable = class_exists(PageRendererHook::class);
 
         $extConf = GeneralUtility::makeInstance(ExtensionConfiguration::class)->get($this->extKey);
         $this->confArr = is_array($extConf) ? $extConf : [];
-        $templateService = GeneralUtility::makeInstance(MarkerBasedTemplateService::class);
-        $this->pagerenderer = GeneralUtility::makeInstance(MultiPageRenderer::class);
-        $this->pagerenderer->setConf($this->conf);
+
+        $pageRenderer = GeneralUtility::makeInstance(MultiPageRenderer::class);
+        $pageRenderer->setConf($this->conf);
+
+        $flexFormService = GeneralUtility::makeInstance(FlexFormConfigService::class);
+        $flexFormService->loadFromXml((string)($this->cObj->data['pi_flexform'] ?? ''));
+
         // Plugin or TypoScript template?
         if (($this->cObj->data['CType'] ?? '') === self::PLUGIN_CTYPE) {
-            $style = (string)$this->getFlexformData('s_general', 'style');
-            $this->lConf['style'] = $style;
+            $style = (string)$flexFormService->getValue('s_general', 'style');
+            $this->conf = $flexFormService->applyToTypoScriptConfig($this->conf, $style);
 
-            if ($style !== 'typoscript') {
-                $this->applyFlexFormConfig($style);
-                $this->conf['config.']['style'] = $style;
-            }
-
-            $titles = (string)$this->getFlexformData('s_title', 'titles');
-            $attributes = (string)$this->getFlexformData('s_attribute', 'attributes');
-            $options = (string)$this->getFlexformData('s_special', 'options');
-            $optionsOverride = $this->getFlexformData('s_special', 'optionsOverride');
+            $titles = (string)$flexFormService->getValue('s_title', 'titles');
+            $attributes = (string)$flexFormService->getValue('s_attribute', 'attributes');
+            $options = (string)$flexFormService->getValue('s_special', 'options');
+            $optionsOverride = $flexFormService->getValue('s_special', 'optionsOverride');
 
             $this->conf['config.']['view'] = !empty($this->cObj->data['tx_jfmulticontent_view'])
                 ? (string)$this->cObj->data['tx_jfmulticontent_view']
@@ -189,7 +189,6 @@ class MainController extends AbstractPlugin
                 $this->conf['config.'][$style . 'Options'] = $options;
                 $this->conf['config.'][$style . 'OptionsOverride'] = $optionsOverride;
             }
-
             $viewName = (string)($this->conf['config.']['view'] ?? 'content');
             $view = is_array($this->conf['views.'][$viewName . '.'] ?? null)
                 ? $this->conf['views.'][$viewName . '.']
@@ -227,7 +226,7 @@ class MainController extends AbstractPlugin
                 foreach ($viewHooks as $classRef) {
                     $procObj = GeneralUtility::makeInstance($classRef);
                     if ($viewName === $procObj->getIdentifier() && (!method_exists($procObj, 'isActive') || $procObj->isActive())) {
-                        $procObj->main($this->content, $this->conf, $this);
+                        $procObj->main($content, $this->conf, $this);
                         $this->titles = $procObj->getTitles();
                         $innerContent = $procObj->getElements();
                         if ($innerContent) {
@@ -276,174 +275,43 @@ class MainController extends AbstractPlugin
             'EXT:' . $this->extKey . '/Resources/Private/Templates/tx_jfmulticontent_pi1.js'
         );
 
-        $jQueryNoConflict = !empty($this->conf['jQueryNoConflict']) ? 'jQuery.noConflict();' : '';
+        $assetConfigurator = GeneralUtility::makeInstance(StyleAssetConfigurator::class);
+        $configured = $assetConfigurator->configure(
+            $this->conf,
+            $this->confArr,
+            $flexFormService->getLConf(),
+            $pageRenderer,
+            $this->templateFileJS,
+            $this->getContentKey(),
+            $this->contentCount,
+            $this->titles,
+            $this->attributes,
+            $jQueryAvailable,
+            $this->currentRequest,
+            $this->languageService
+        );
 
-        if (!$this->configureStyleAssets($templateService, $jQueryAvailable, $jQueryNoConflict)) {
-            return $this->outputError('NO VALID TEMPLATE SELECTED', false);
+        if (!$configured) {
+            $msg = $assetConfigurator->errorMessage !== '' ? $assetConfigurator->errorMessage : 'NO VALID TEMPLATE SELECTED';
+            return $this->outputError($msg, $assetConfigurator->errorMessage !== '');
         }
+
+        $this->templatePart = $assetConfigurator->templatePart;
+        $this->contentCount = $assetConfigurator->contentCount;
+        $this->classes = $assetConfigurator->classes;
+        $this->contentClass = $assetConfigurator->contentClass;
+        $this->contentWrap = $assetConfigurator->contentWrap;
+        $this->additionalMarker = $assetConfigurator->additionalMarker;
+        $this->attributes = $assetConfigurator->attributes;
 
         if (!empty($this->conf['cssFile'])) {
-            $this->pagerenderer->addCssFile((string)$this->conf['cssFile']);
+            $pageRenderer->addCssFile((string)$this->conf['cssFile']);
         }
         if (empty($this->conf['disableJs'])) {
-            $this->pagerenderer->addResources();
+            $pageRenderer->addResources();
         }
 
-        return $this->pi_wrapInBaseClass($this->renderTemplate());
-    }
-    /**
-     * Reads all style-specific FlexForm fields via compact rule definitions
-     * and maps them directly into $this->conf['config.'].
-     */
-    private function applyFlexFormConfig(string $style): void
-    {
-        $isColumn = in_array($style, ['2column', '3column', '4column', '5column'], true);
-        if ($isColumn) {
-            $this->conf['config.']['columnOrder'] = $this->getFlexformData('s_general', 'columnOrder', true);
-            for ($i = 1; $i <= 5; $i++) {
-                $active = match ($i) {
-                    1, 2 => true,
-                    3 => in_array($style, ['3column', '4column', '5column'], true),
-                    4 => in_array($style, ['4column', '5column'], true),
-                    5 => $style === '5column',
-                };
-                $this->conf['config.']['column' . $i] = (int)$this->getFlexformData('s_general', 'column' . $i, $active);
-            }
-        }
-
-        $equalize = $this->getFlexformData('s_general', 'equalize', in_array($style, ['1column', '2column', '3column', '4column', '5column'], true));
-        if ((int)$equalize < 2) {
-            $this->conf['config.']['equalize'] = $equalize;
-        }
-
-        // Rule types: 'bool' (< 2), 'gt0' (> 0), 'ge0' (>= 0), 'nonempty', 'str'
-        $rulesByStyle = [
-            'tab' => [
-                'tabCollapsible' => 'bool',
-                'tabOpen' => 'ge0',
-                'tabRandomContent' => 'bool',
-                'tabEvent' => ['click', 'mouseover'],
-                'tabHeightStyle' => ['auto', 'fill', 'content'],
-                'tabCookieExpires' => 'nonempty',
-                'tabCookieRoot' => 'bool',
-                'tabHideEffect' => 'str',
-                'tabHideTransition' => 'str',
-                'tabHideTransitiondir' => 'str',
-                'tabHideTransitionduration' => 'gt0',
-                'tabShowEffect' => 'str',
-                'tabShowTransition' => 'str',
-                'tabShowTransitiondir' => 'str',
-                'tabShowTransitionduration' => 'gt0',
-            ],
-            'accordion' => [
-                'accordionCollapsible' => 'bool',
-                'accordionClosed' => 'bool',
-                'accordionOpen' => 'gt0',
-                'accordionRandomContent' => 'bool',
-                'accordionEvent' => 'str',
-                'accordionHeightStyle' => ['auto', 'fill', 'content'],
-                'accordionAnimate' => 'bool',
-                'accordionTransition' => 'str',
-                'accordionTransitiondir' => 'str',
-                'accordionTransitionduration' => 'gt0',
-            ],
-            'slider' => [
-                'sliderWidth' => 'str',
-                'sliderHeight' => 'str',
-                'sliderResizeContents' => 'bool',
-                'sliderTheme' => 'str',
-                'sliderMode' => 'str',
-                'sliderOpen' => 'gt0',
-                'sliderRandomContent' => 'bool',
-                'sliderHashTags' => 'bool',
-                'sliderBuildArrows' => 'bool',
-                'sliderToggleArrows' => 'bool',
-                'sliderNavigation' => 'bool',
-                'sliderStartStop' => 'bool',
-                'sliderPanelFromHeader' => 'bool',
-                'sliderToggleControls' => 'bool',
-                'sliderAutoStart' => 'bool',
-                'sliderPauseOnHover' => 'bool',
-                'sliderAllowRapidChange' => 'bool',
-                'sliderResumeOnVideoEnd' => 'bool',
-                'sliderStopAtEnd' => 'bool',
-                'sliderPlayRtl' => 'bool',
-                'sliderTransition' => 'str',
-                'sliderTransitiondir' => 'str',
-                'sliderTransitionduration' => 'gt0',
-                'sliderAutoplay' => 'bool',
-            ],
-            'slidedeck' => [
-                'slidedeckHeight' => 'gt0',
-                'slidedeckTransition' => 'str',
-                'slidedeckTransitiondir' => 'str',
-                'slidedeckTransitionduration' => 'gt0',
-                'slidedeckStart' => 'gt0',
-                'slidedeckActivecorner' => 'bool',
-                'slidedeckIndex' => 'bool',
-                'slidedeckScroll' => 'bool',
-                'slidedeckKeys' => 'bool',
-                'slidedeckHidespines' => 'bool',
-            ],
-            'easyaccordion' => [
-                'easyaccordionSkin' => 'str',
-                'easyaccordionOpen' => 'gt0',
-                'easyaccordionWidth' => 'gt0',
-                'easyaccordionSlideNum' => 'bool',
-            ],
-            'booklet' => [
-                'bookletWidth' => 'gt0',
-                'bookletHeight' => 'gt0',
-                'bookletSpeed' => 'gt0',
-                'bookletStartingPage' => 'gt0',
-                'bookletRTL' => 'bool',
-                'bookletTransition' => 'str',
-                'bookletTransitiondir' => 'str',
-                'bookletPagePadding' => 'nonempty',
-                'bookletPageNumbers' => 'bool',
-                'bookletManual' => 'bool',
-                'bookletShadows' => 'bool',
-                'bookletClosed' => 'bool',
-                'bookletCovers' => 'bool',
-                'bookletAutoCenter' => 'bool',
-                'bookletHash' => 'bool',
-                'bookletKeyboard' => 'bool',
-                'bookletAuto' => 'bool',
-                'bookletDelay' => 'bool',
-                'bookletOverlays' => 'bool',
-                'bookletArrows' => 'bool',
-                'bookletArrowsHide' => 'bool',
-                'bookletHovers' => 'bool',
-            ],
-        ];
-
-        foreach ($rulesByStyle as $targetStyle => $fields) {
-            $debugLog = ($style === $targetStyle);
-            foreach ($fields as $field => $rule) {
-                $val = $this->getFlexformData('s_general', $field, $debugLog);
-                $this->lConf[$field] = $val;
-                $apply = match (true) {
-                    is_array($rule) => in_array($val, $rule, true),
-                    $rule === 'bool' => is_numeric($val) && (int)$val < 2,
-                    $rule === 'gt0' => is_numeric($val) && (int)$val > 0,
-                    $rule === 'ge0' => is_numeric($val) && (int)$val >= 0,
-                    $rule === 'nonempty' => (string)$val !== '',
-                    default => (bool)$val,
-                };
-                if ($apply) {
-                    $this->conf['config.'][$field] = $val;
-                }
-            }
-        }
-
-        $delayDuration = $this->getFlexformData('s_general', 'delayDuration', in_array($style, ['slider', 'slidedeck', 'easyaccordion'], true));
-        if (is_numeric($delayDuration) && (int)$delayDuration > 0) {
-            $this->conf['config.']['delayDuration'] = $delayDuration;
-        }
-        $autoplayCycle = $this->getFlexformData('s_general', 'autoplayCycle', $style === 'slidedeck');
-        if (is_numeric($autoplayCycle) && (int)$autoplayCycle < 2) {
-            $this->conf['config.']['autoplayCycle'] = $autoplayCycle;
-        }
+        return '<div class="tx-jfmulticontent-pi1">' . $this->renderTemplate() . '</div>';
     }
 
     /**
@@ -590,469 +458,6 @@ class MainController extends AbstractPlugin
         $this->content_id[$a] = $row['uid'];
         $a++;
     }
-    /**
-     * Configures template part, JS/CSS assets and options for the selected style.
-     */
-    private function configureStyleAssets(
-        MarkerBasedTemplateService $templateService,
-        bool $jQueryAvailable,
-        string $jQueryNoConflict
-    ): bool {
-        $style = (string)($this->conf['config.']['style'] ?? '');
-
-        if (in_array($style, ['2column', '3column', '4column', '5column'], true)) {
-            $colCount = (int)$style[0];
-            $this->templatePart = 'TEMPLATE_COLUMNS';
-            $this->contentCount = $colCount;
-            $this->classes = [];
-            for ($i = 1; $i <= $colCount; $i++) {
-                $this->classes[] = $this->conf['config.']['column' . $i] ?? '';
-            }
-            $this->contentClass = GeneralUtility::trimExplode('|*|', (string)($this->conf[$style . 'Classes'] ?? ''));
-            $this->contentWrap = GeneralUtility::trimExplode('|*|', (string)($this->conf['columnWrap.']['wrap'] ?? ''));
-            return true;
-        }
-
-        $this->pagerenderer->addJS($jQueryNoConflict);
-
-        switch ($style) {
-            case 'tab':
-                $this->templatePart = 'TEMPLATE_TAB';
-                $this->contentWrap = GeneralUtility::trimExplode('|*|', (string)($this->conf['tabWrap.']['wrap'] ?? ''));
-                foreach ($this->attributes as $key => $attribute) {
-                    if (preg_match('/id=[\"|\'](.*?)[\"|\']/i', $attribute, $preg)) {
-                        $this->attributes[$key] = trim(str_replace($preg[0], '', $attribute));
-                    }
-                }
-
-                $options = [];
-                if (!empty($this->conf['config.']['tabCollapsible'])) {
-                    $options['collapsible'] = 'collapsible:true';
-                    if (empty($this->conf['config.']['tabOpen'])) {
-                        $options['active'] = 'active:false';
-                    }
-                }
-                if (!empty($this->conf['config.']['tabRandomContent'])) {
-                    $options['active'] = 'active:Math.floor(Math.random()*' . $this->contentCount . ')';
-                } elseif (is_numeric($this->conf['config.']['tabOpen'] ?? null)) {
-                    $options['active'] = 'active:' . ((int)$this->conf['config.']['tabOpen'] - 1);
-                }
-                if (in_array($this->conf['config.']['tabEvent'] ?? '', ['click', 'mouseover'], true)) {
-                    $options['event'] = "event:'{$this->conf['config.']['tabEvent']}'";
-                }
-                if (in_array($this->conf['config.']['tabHeightStyle'] ?? '', ['auto', 'fill', 'content'], true)) {
-                    $options['heightStyle'] = "heightStyle:'{$this->conf['config.']['tabHeightStyle']}'";
-                }
-
-                if ((int)($this->conf['config.']['tabCookieExpires'] ?? 0) > 0 && (int)($this->conf['config.']['tabOpen'] ?? 0) !== -1) {
-                    if (!$jQueryAvailable) {
-                        $this->pagerenderer->addJsFile((string)($this->conf['jQueryCookies'] ?? ''));
-                    }
-                    unset($options['active']);
-                    $normalizedParams = $this->currentRequest?->getAttribute('normalizedParams');
-                    $cookiePath = $normalizedParams instanceof NormalizedParams
-                        ? $normalizedParams->getRequestUri()
-                        : ($this->currentRequest?->getRequestTarget() ?? '/');
-                    if (!empty($this->lConf['tabCookieRoot']) || preg_match('/^\/index\.php/i', $cookiePath)) {
-                        $cookiePath = '/';
-                    }
-                    $options['activate'] = "activate:function(e,ui) { jQuery.cookie('{$this->getContentKey()}', ui.newTab.index(), { expires: " . (int)$this->conf['config.']['tabCookieExpires'] . ", path:'$cookiePath' }); }";
-                    $options['active'] = "active:jQuery.cookie('{$this->getContentKey()}')";
-                }
-
-                foreach (['hide' => 'tabHide', 'show' => 'tabShow'] as $prop => $prefix) {
-                    $effect = (string)($this->conf['config.'][$prefix . 'Effect'] ?? '');
-                    if ($effect === 'none') {
-                        $options[$prop] = $prop . ':false';
-                    } elseif ($effect !== '') {
-                        $fx = ["effect:'{$effect}'"];
-                        if (is_numeric($this->conf['config.'][$prefix . 'Transitionduration'] ?? null)) {
-                            $fx[] = "duration:'{$this->conf['config.'][$prefix . 'Transitionduration']}'";
-                        }
-                        $trans = (string)($this->conf['config.'][$prefix . 'Transition'] ?? '');
-                        if ($trans !== '') {
-                            $dir = (string)($this->conf['config.'][$prefix . 'Transitiondir'] ?? '');
-                            $fx[] = "easing:'" . (in_array($trans, ['swing', 'linear'], true) ? '' : "ease{$dir}") . "{$trans}'";
-                        }
-                        $options[$prop] = $prop . ':{' . implode(', ', $fx) . '}';
-                    }
-                }
-
-                if (!empty($this->conf['config.']['tabOptionsOverride'])) {
-                    $options = [(string)($this->conf['config.']['tabOptions'] ?? '')];
-                } elseif (!empty($this->conf['config.']['tabOptions'])) {
-                    $options['options'] = (string)$this->conf['config.']['tabOptions'];
-                }
-
-                $templateCode = trim($templateService->getSubpart($this->templateFileJS, '###TEMPLATE_TAB_JS###'))
-                    ?: $this->outputError('Template TEMPLATE_TAB_JS is missing', true);
-                $tabSelector = !empty($this->confArr['tabSelectByHash']) ? trim($templateService->getSubpart($templateCode, '###TAB_SELECT_BY_HASH###')) : '';
-                $openExtLink = !empty($this->confArr['openExternalLink']) ? trim($templateService->getSubpart($templateCode, '###OPEN_EXTERNAL_LINK###')) : '';
-                $templateCode = trim($templateService->substituteSubpart($templateCode, '###TAB_SELECT_BY_HASH###', $tabSelector, 0));
-                $templateCode = trim($templateService->substituteSubpart($templateCode, '###OPEN_EXTERNAL_LINK###', $openExtLink, 0));
-                $templateCode = $templateService->substituteMarkerArray($templateCode, [
-                    'KEY' => $this->getContentKey(),
-                    'PREG_QUOTE_KEY' => preg_quote($this->getContentKey(), '/'),
-                    'OPTIONS' => implode(', ', $options),
-                ], '###|###', 0);
-
-                $this->addJQueryUiAssets($jQueryAvailable);
-                $this->pagerenderer->addJS($templateCode);
-                return true;
-
-            case 'accordion':
-                $this->templatePart = 'TEMPLATE_ACCORDION';
-                $this->contentWrap = GeneralUtility::trimExplode('|*|', (string)($this->conf['accordionWrap.']['wrap'] ?? ''));
-
-                $options = [];
-                if (!empty($this->conf['config.']['accordionCollapsible'])) {
-                    $options['collapsible'] = 'collapsible:true';
-                }
-                if (!empty($this->conf['config.']['accordionClosed'])) {
-                    $options['active'] = 'active:false';
-                    $options['collapsible'] = 'collapsible:true';
-                } elseif (!empty($this->conf['config.']['accordionRandomContent'])) {
-                    $options['active'] = 'active:Math.floor(Math.random()*' . $this->contentCount . ')';
-                } elseif ((int)($this->conf['config.']['accordionOpen'] ?? 0) > 0) {
-                    $options['active'] = 'active:' . ((int)$this->conf['config.']['accordionOpen'] - 1);
-                }
-
-                if (in_array($this->conf['config.']['accordionEvent'] ?? '', ['click', 'mouseover'], true)) {
-                    $options['event'] = "event:'{$this->conf['config.']['accordionEvent']}'";
-                }
-                if (in_array($this->conf['config.']['accordionHeightStyle'] ?? '', ['auto', 'fill', 'content'], true)) {
-                    $options['heightStyle'] = "heightStyle:'{$this->conf['config.']['accordionHeightStyle']}'";
-                }
-
-                $trans = (string)($this->conf['config.']['accordionTransition'] ?? '');
-                $dir = (string)($this->conf['config.']['accordionTransitiondir'] ?? '');
-                $duration = $this->conf['config.']['accordionTransitionduration'] ?? '';
-                $easing = (in_array($trans, ['swing', 'linear'], true) ? '' : 'ease' . $dir . $trans);
-
-                if (empty($this->conf['config.']['accordionAnimate'])) {
-                    $options['animate'] = 'animate:false';
-                } else {
-                    $fx = [];
-                    if (is_numeric($duration)) {
-                        $fx[] = "duration:'{$duration}'";
-                    }
-                    if ($trans !== '') {
-                        $fx[] = "easing:'{$easing}'";
-                    }
-                    $options['animate'] = 'animate:{' . implode(', ', $fx) . '}';
-                }
-
-                if (!empty($this->conf['config.']['accordionOptionsOverride'])) {
-                    $options = [(string)($this->conf['config.']['accordionOptions'] ?? '')];
-                } elseif (!empty($this->conf['config.']['accordionOptions'])) {
-                    $options['options'] = (string)$this->conf['config.']['accordionOptions'];
-                }
-
-                $templateCode = trim($templateService->getSubpart($this->templateFileJS, '###TEMPLATE_ACCORDION_JS###'))
-                    ?: $this->outputError('Template TEMPLATE_ACCORDION_JS is missing', true);
-                $openExtLink = !empty($this->confArr['openExternalLink']) ? trim($templateService->getSubpart($templateCode, '###OPEN_EXTERNAL_LINK###')) : '';
-                $tabSelector = !empty($this->confArr['tabSelectByHash']) ? trim($templateService->getSubpart($templateCode, '###TAB_SELECT_BY_HASH###')) : '';
-                $templateCode = trim($templateService->substituteSubpart($templateCode, '###OPEN_EXTERNAL_LINK###', $openExtLink, 0));
-                $templateCode = trim($templateService->substituteSubpart($templateCode, '###TAB_SELECT_BY_HASH###', $tabSelector, 0));
-                $templateCode = $templateService->substituteMarkerArray($templateCode, [
-                    'KEY' => $this->getContentKey(),
-                    'CONTENT_COUNT' => $this->contentCount,
-                    'EASING' => $easing,
-                    'TRANS_DURATION' => is_numeric($duration) ? $duration : 1000,
-                    'OPTIONS' => implode(', ', $options),
-                ], '###|###', 0);
-
-                $this->addJQueryUiAssets($jQueryAvailable);
-                $this->pagerenderer->addJS(trim($templateCode));
-                return true;
-            case 'slider':
-                $this->templatePart = 'TEMPLATE_SLIDER';
-                $this->contentWrap = GeneralUtility::trimExplode('|*|', (string)($this->conf['sliderWrap.']['wrap'] ?? ''));
-
-                $options = [];
-                $trans = (string)($this->conf['config.']['sliderTransition'] ?? '');
-                if ($trans !== '') {
-                    $dir = (string)($this->conf['config.']['sliderTransitiondir'] ?? '');
-                    $options[] = "easing: '" . (in_array($trans, ['swing', 'linear'], true) ? '' : "ease{$dir}") . "{$trans}'";
-                }
-                if ((int)($this->conf['config.']['sliderTransitionduration'] ?? 0) > 0) {
-                    $options[] = 'animationTime: ' . (int)$this->conf['config.']['sliderTransitionduration'];
-                }
-                $options[] = 'autoPlay: ' . (!empty($this->conf['config.']['sliderAutoplay']) ? 'true' : 'false');
-
-                if ((int)($this->conf['config.']['delayDuration'] ?? 0) > 0) {
-                    $options[] = 'delay: ' . (int)$this->conf['config.']['delayDuration'];
-                    $options[] = 'startStopped: ' . (!empty($this->conf['config.']['sliderAutoStart']) ? 'false' : 'true');
-                    $options[] = 'stopAtEnd: ' . (!empty($this->conf['config.']['sliderStopAtEnd']) ? 'true' : 'false');
-                } else {
-                    $options[] = 'toggleArrows: ' . (!empty($this->conf['config.']['sliderToggleArrows']) ? 'true' : 'false');
-                    $options[] = 'toggleControls: ' . (!empty($this->conf['config.']['sliderToggleControls']) ? 'true' : 'false');
-                }
-
-                $sliderWidth = trim((string)($this->conf['config.']['sliderWidth'] ?? ''));
-                $sliderHeight = trim((string)($this->conf['config.']['sliderHeight'] ?? ''));
-                if ($sliderWidth !== '' || $sliderHeight !== '') {
-                    if (is_numeric($sliderWidth)) {
-                        $sliderWidth .= 'px';
-                    }
-                    if (is_numeric($sliderHeight)) {
-                        $sliderHeight .= 'px';
-                    }
-                    $this->pagerenderer->addCSS(
-                        "#{$this->getContentKey()} {\n"
-                        . ($sliderWidth !== '' ? "\twidth: {$sliderWidth};\n" : '')
-                        . ($sliderHeight !== '' ? "\theight: {$sliderHeight};\n" : '')
-                        . '}'
-                    );
-                }
-
-                if (!empty($this->conf['config.']['sliderResizeContents'])) {
-                    $options[] = 'resizeContents: true';
-                }
-                $this->pagerenderer->addCssFile((string)($this->conf['sliderCSS'] ?? ''));
-                $this->pagerenderer->addCssFileInc((string)($this->conf['sliderCSSie7'] ?? ''), 'lte IE 7');
-
-                if (!empty($this->conf['config.']['sliderTheme'])) {
-                    $theme = (string)$this->conf['config.']['sliderTheme'];
-                    $options[] = "theme: '" . static::slashJS($theme) . "'";
-                    $themeFolder = rtrim((string)($this->confArr['anythingSliderThemeFolder'] ?? 'EXT:jfmulticontent/Resources/Public/anythingslider/themes/'), '/') . '/';
-                    $this->pagerenderer->addCssFile($themeFolder . $theme . '/style.css');
-                }
-                if (!empty($this->conf['config.']['sliderMode'])) {
-                    $options[] = "mode: '{$this->conf['config.']['sliderMode']}'";
-                }
-                foreach ([
-                    'buildArrows' => 'sliderBuildArrows',
-                    'allowRapidChange' => 'sliderAllowRapidChange',
-                    'resumeOnVideoEnd' => 'sliderResumeOnVideoEnd',
-                    'playRtl' => 'sliderPlayRtl',
-                    'hashTags' => 'sliderHashTags',
-                    'pauseOnHover' => 'sliderPauseOnHover',
-                    'buildNavigation' => 'sliderNavigation',
-                    'buildStartStop' => 'sliderStartStop',
-                ] as $jsOpt => $confKey) {
-                    $options[] = $jsOpt . ': ' . (!empty($this->conf['config.'][$confKey]) ? 'true' : 'false');
-                }
-
-                $options[] = "startText: '" . static::slashJS((string)$this->pi_getLL('slider_start')) . "'";
-                $options[] = "stopText: '" . static::slashJS((string)$this->pi_getLL('slider_stop')) . "'";
-                if ($this->pi_getLL('slider_forward')) {
-                    $options[] = "forwardText: '" . static::slashJS((string)$this->pi_getLL('slider_forward')) . "'";
-                }
-                if ($this->pi_getLL('slider_back')) {
-                    $options[] = "backText: '" . static::slashJS((string)$this->pi_getLL('slider_back')) . "'";
-                }
-
-                if (!empty($this->conf['config.']['sliderPanelFromHeader'])) {
-                    $tab = [];
-                    for ($a = 0; $a < $this->contentCount; $a++) {
-                        $tab[] = 'if(i==' . ($a + 1) . ') return ' . GeneralUtility::quoteJSvalue($this->titles[$a] ?? '') . ';';
-                    }
-                    $options[] = "navigationFormatter: function(i,p){\n" . implode("\n\t\t\t", $tab) . "\n\t\t}";
-                } elseif (trim((string)$this->pi_getLL('slider_panel')) !== '') {
-                    $options[] = "navigationFormatter: function(i,p){ var str = '" . static::slashJS((string)$this->pi_getLL('slider_panel')) . "'; return str.replace('%i%',i); }";
-                }
-
-                if (!empty($this->conf['config.']['sliderRandomContent'])) {
-                    $options[] = 'startPanel: Math.floor(Math.random()*' . ($this->contentCount + 1) . ')';
-                } elseif ((int)($this->conf['config.']['sliderOpen'] ?? 0) > 1) {
-                    $open = (int)$this->conf['config.']['sliderOpen'];
-                    $options[] = 'startPanel: ' . ($open < $this->contentCount ? $open : $this->contentCount);
-                }
-
-                if (!empty($this->conf['config.']['sliderOptionsOverride'])) {
-                    $options = [(string)($this->conf['config.']['sliderOptions'] ?? '')];
-                } elseif (!empty($this->conf['config.']['sliderOptions'])) {
-                    $options[] = (string)$this->conf['config.']['sliderOptions'];
-                }
-
-                $templateCode = trim($templateService->getSubpart($this->templateFileJS, '###TEMPLATE_SLIDER_JS###'))
-                    ?: $this->outputError('Template TEMPLATE_SLIDER_JS is missing', true);
-                $templateCode = $templateService->substituteMarkerArray($templateCode, [
-                    'KEY' => $this->getContentKey(),
-                    'OPTIONS' => implode(', ', $options),
-                ], '###|###', 0);
-
-                $this->addJQueryBaseAssets($jQueryAvailable, true);
-                $this->pagerenderer->addJsFile((string)($this->conf['sliderJS'] ?? ''));
-                if (!empty($this->conf['config.']['sliderResumeOnVideoEnd'])) {
-                    $this->pagerenderer->addJsFile((string)($this->conf['sliderJSvideo'] ?? ''));
-                }
-                $this->pagerenderer->addJS($templateCode);
-                return true;
-
-            case 'slidedeck':
-                $this->templatePart = 'TEMPLATE_SLIDEDECK';
-                $this->contentWrap = GeneralUtility::trimExplode('|*|', (string)($this->conf['slidedeckWrap.']['wrap'] ?? ''));
-
-                $options = [];
-                if ((int)($this->conf['config.']['slidedeckTransitionduration'] ?? 0) > 0) {
-                    $options['speed'] = 'speed: ' . (int)$this->conf['config.']['slidedeckTransitionduration'];
-                }
-                $trans = (string)($this->conf['config.']['slidedeckTransition'] ?? '');
-                if ($trans !== '') {
-                    $dir = (string)($this->conf['config.']['slidedeckTransitiondir'] ?? '');
-                    $options['transition'] = "transition: '" . (in_array($trans, ['swing', 'linear'], true) ? '' : "ease{$dir}") . "{$trans}'";
-                }
-                if ((int)($this->conf['config.']['slidedeckStart'] ?? 0) > 0) {
-                    $options['start'] = 'start: ' . (int)$this->conf['config.']['slidedeckStart'];
-                }
-                foreach ([
-                    'activeCorner' => 'slidedeckActivecorner',
-                    'index' => 'slidedeckIndex',
-                    'scroll' => 'slidedeckScroll',
-                    'keys' => 'slidedeckKeys',
-                    'hideSpines' => 'slidedeckHidespines',
-                ] as $jsOpt => $confKey) {
-                    $options[$jsOpt] = $jsOpt . ': ' . (!empty($this->conf['config.'][$confKey]) ? 'true' : 'false');
-                }
-                if ((int)($this->conf['config.']['delayDuration'] ?? 0) > 0) {
-                    $options['autoPlay'] = 'autoPlay: true';
-                    $options['autoPlayInterval'] = 'autoPlayInterval: ' . (int)$this->conf['config.']['delayDuration'];
-                    $options['cycle'] = 'cycle: ' . (!empty($this->conf['config.']['autoplayCycle']) ? 'true' : 'false');
-                }
-
-                if (!empty($this->conf['config.']['slidedeckOptionsOverride'])) {
-                    $options = [(string)($this->conf['config.']['slidedeckOptions'] ?? '')];
-                } elseif (!empty($this->conf['config.']['slidedeckOptions'])) {
-                    $options['options'] = (string)$this->conf['config.']['slidedeckOptions'];
-                }
-
-                $templateCode = trim($templateService->getSubpart($this->templateFileJS, '###TEMPLATE_SLIDEDECK_JS###'))
-                    ?: $this->outputError('Template TEMPLATE_SLIDEDECK_JS is missing', true);
-                $height = (int)($this->conf['config.']['slidedeckHeight'] ?? 0);
-                $templateCode = $templateService->substituteMarkerArray($templateCode, [
-                    'KEY' => $this->getContentKey(),
-                    'HEIGHT' => $height > 0 ? $height : 300,
-                    'OPTIONS' => implode(', ', $options),
-                ], '###|###', 0);
-
-                $this->addJQueryBaseAssets($jQueryAvailable, true);
-                $this->pagerenderer->addJsFile((string)($this->conf['slidedeckJS'] ?? ''));
-                $this->pagerenderer->addCssFile((string)($this->conf['slidedeckCSS'] ?? ''));
-                if (!empty($this->conf['config.']['slidedeckScroll'])) {
-                    $this->pagerenderer->addJsFile((string)($this->conf['jQueryMouseWheel'] ?? ''));
-                }
-                $this->pagerenderer->addJS(trim($templateCode));
-                return true;
-
-            case 'easyaccordion':
-                $this->templatePart = 'TEMPLATE_EASYACCORDION';
-                $skin = (string)($this->conf['config.']['easyaccordionSkin'] ?? '');
-                $this->additionalMarker['SKIN'] = $skin;
-                $this->contentWrap = GeneralUtility::trimExplode('|*|', (string)($this->conf['easyaccordionWrap.']['wrap'] ?? ''));
-
-                $options = [];
-                if ((int)($this->conf['config.']['delayDuration'] ?? 0) > 0) {
-                    $options['autoStart'] = 'autoStart: true';
-                    $options['slideInterval'] = 'slideInterval: ' . (int)$this->conf['config.']['delayDuration'];
-                }
-                $options['slideNum'] = 'slideNum: ' . (!empty($this->conf['config.']['easyaccordionSlideNum']) ? 'true' : 'false');
-
-                if (!empty($this->conf['config.']['easyaccordionOptionsOverride'])) {
-                    $options = [(string)($this->conf['config.']['easyaccordionOptions'] ?? '')];
-                } elseif (!empty($this->conf['config.']['easyaccordionOptions'])) {
-                    $options['options'] = (string)$this->conf['config.']['easyaccordionOptions'];
-                }
-
-                $templateCode = trim($templateService->getSubpart($this->templateFileJS, '###TEMPLATE_EASYACCORDION_JS###'))
-                    ?: $this->outputError('Template TEMPLATE_EASYACCORDION_JS is missing', true);
-                $width = (int)($this->conf['config.']['easyaccordionWidth'] ?? 0);
-                $templateCode = $templateService->substituteMarkerArray($templateCode, [
-                    'KEY' => $this->getContentKey(),
-                    'WIDTH' => $width > 0 ? $width : 600,
-                    'OPTIONS' => implode(', ', $options),
-                ], '###|###', 0);
-
-                if (!$jQueryAvailable) {
-                    $this->pagerenderer->addJsFile((string)($this->conf['jQueryLibrary'] ?? ''), true);
-                }
-                $this->pagerenderer->addJsFile((string)($this->conf['easyaccordionJS'] ?? ''));
-                $this->pagerenderer->addCssFile((string)($this->conf['easyaccordionCSS'] ?? ''));
-                $skinFolder = rtrim((string)($this->confArr['easyAccordionSkinFolder'] ?? 'EXT:jfmulticontent/Resources/Public/easyaccordion/skins/'), '/') . '/';
-                $this->pagerenderer->addCssFile($skinFolder . $skin . '/style.css');
-                $this->pagerenderer->addJS(trim($templateCode));
-                return true;
-
-            case 'booklet':
-                $this->templatePart = 'TEMPLATE_BOOKLET';
-                $this->contentWrap = GeneralUtility::trimExplode('|*|', (string)($this->conf['bookletWrap.']['wrap'] ?? ''));
-
-                $options = [];
-                foreach ([
-                    'width' => 'bookletWidth',
-                    'height' => 'bookletHeight',
-                    'speed' => 'bookletSpeed',
-                    'startingPage' => 'bookletStartingPage',
-                    'pagePadding' => 'bookletPagePadding',
-                ] as $jsOpt => $confKey) {
-                    if (is_numeric($this->conf['config.'][$confKey] ?? null)) {
-                        $options[$jsOpt] = $jsOpt . ': ' . $this->conf['config.'][$confKey];
-                    }
-                }
-                if (!empty($this->conf['config.']['bookletRTL'])) {
-                    $options['direction'] = "direction: 'RTL'";
-                }
-                $trans = (string)($this->conf['config.']['bookletTransition'] ?? '');
-                if ($trans !== '') {
-                    $dir = (string)($this->conf['config.']['bookletTransitiondir'] ?? '');
-                    $options['transition'] = "easing: '" . (in_array($trans, ['swing', 'linear'], true) ? '' : "ease{$dir}") . "{$trans}'";
-                }
-                foreach ([
-                    'pageNumbers' => 'bookletPageNumbers',
-                    'manual' => 'bookletManual',
-                    'shadows' => 'bookletShadows',
-                    'closed' => 'bookletClosed',
-                    'covers' => 'bookletCovers',
-                    'autoCenter' => 'bookletAutoCenter',
-                    'hash' => 'bookletHash',
-                    'keyboard' => 'bookletKeyboard',
-                    'overlays' => 'bookletOverlays',
-                    'arrows' => 'bookletArrows',
-                    'arrowsHide' => 'bookletArrowsHide',
-                    'hovers' => 'bookletHovers',
-                ] as $jsOpt => $confKey) {
-                    $options[$jsOpt] = $jsOpt . ': ' . (!empty($this->conf['config.'][$confKey]) ? 'true' : 'false');
-                }
-
-                if (!empty($this->conf['config.']['bookletOptionsOverride'])) {
-                    $options = [(string)($this->conf['config.']['bookletOptions'] ?? '')];
-                } elseif (!empty($this->conf['config.']['bookletOptions'])) {
-                    $options['options'] = (string)$this->conf['config.']['bookletOptions'];
-                }
-
-                $templateCode = trim($templateService->getSubpart($this->templateFileJS, '###TEMPLATE_BOOKLET_JS###'))
-                    ?: $this->outputError('Template TEMPLATE_BOOKLET_JS is missing', true);
-                $templateCode = $templateService->substituteMarkerArray($templateCode, [
-                    'KEY' => $this->getContentKey(),
-                    'OPTIONS' => implode(",\n\t\t", $options),
-                ], '###|###', 0);
-
-                $this->addJQueryBaseAssets($jQueryAvailable, true);
-                $this->pagerenderer->addJsFile((string)($this->conf['bookletJS'] ?? ''));
-                $this->pagerenderer->addCssFile((string)($this->conf['bookletCSS'] ?? ''));
-                $this->pagerenderer->addJS(trim($templateCode));
-                return true;
-        }
-
-        return false;
-    }
-    private function addJQueryBaseAssets(bool $jQueryAvailable, bool $includeEasing = false): void
-    {
-        if (!$jQueryAvailable) {
-            $this->pagerenderer->addJsFile((string)($this->conf['jQueryLibrary'] ?? ''), true);
-        }
-        if ($includeEasing) {
-            $this->pagerenderer->addJsFile((string)($this->conf['jQueryEasing'] ?? ''));
-        }
-    }
-
-    private function addJQueryUiAssets(bool $jQueryAvailable): void
-    {
-        $this->addJQueryBaseAssets($jQueryAvailable, true);
-        $this->pagerenderer->addJsFile((string)($this->conf['jQueryUI'] ?? ''));
-        $this->pagerenderer->addCssFile((string)($this->conf['jQueryUIstyle'] ?? ''));
-    }
 
     private function loadTemplateFile(string $configuredPath, string $fallbackPath): string
     {
@@ -1193,9 +598,9 @@ class MainController extends AbstractPlugin
                 $addContent = true;
             }
 
-            $itemMarkers['DEFAULT_QUOTE_TITLE'] = htmlspecialchars($templateService->substituteMarkerArray((string)$this->pi_getLL('default_quote_title_template'), $itemMarkers, '###|###', 0));
-            $itemMarkers['TAB_QUOTE_TITLE'] = htmlspecialchars($templateService->substituteMarkerArray((string)$this->pi_getLL('tab_quote_title_template'), $itemMarkers, '###|###', 0));
-            $itemMarkers['ACCORDION_QUOTE_TITLE'] = htmlspecialchars($templateService->substituteMarkerArray((string)$this->pi_getLL('accordion_quote_title_template'), $itemMarkers, '###|###', 0));
+            $itemMarkers['DEFAULT_QUOTE_TITLE'] = htmlspecialchars($templateService->substituteMarkerArray($this->getLabel('default_quote_title_template'), $itemMarkers, '###|###', 0));
+            $itemMarkers['TAB_QUOTE_TITLE'] = htmlspecialchars($templateService->substituteMarkerArray($this->getLabel('tab_quote_title_template'), $itemMarkers, '###|###', 0));
+            $itemMarkers['ACCORDION_QUOTE_TITLE'] = htmlspecialchars($templateService->substituteMarkerArray($this->getLabel('accordion_quote_title_template'), $itemMarkers, '###|###', 0));
 
             if (!empty($this->conf['additionalContentMarkers'])) {
                 $this->applyAdditionalMarkers((string)$this->conf['additionalContentMarkers'], $itemMarkers);
@@ -1232,42 +637,17 @@ class MainController extends AbstractPlugin
         return '';
     }
 
-    protected function setFlexFormData(): void
+    private function getLabel(string $key): string
     {
-        if (empty($this->piFlexForm)) {
-            $this->pi_initPIflexForm();
-            $flexForm = $this->cObj->data['pi_flexform'] ?? [];
-            $this->piFlexForm = is_array($flexForm) ? $flexForm : [];
-        }
+        return $this->languageService?->sL(self::LL_PREFIX . $key) ?? '';
     }
 
-    protected function getFlexformData(string $sheet = '', string $name = '', bool $devlog = true): mixed
-    {
-        if (!isset($this->piFlexForm['data'][$sheet]['lDEF'][$name])) {
-            if ($devlog) {
-                $this->getLogger()->debug('Flexform data [' . $sheet . '][' . $name . '] not defined');
-            }
-            return '';
-        }
-
-        if (isset($this->piFlexForm['data'][$sheet]['lDEF'][$name]['vDEF'])) {
-            return $this->pi_getFFvalue($this->piFlexForm, $name, $sheet);
-        }
-
-        return $this->piFlexForm['data'][$sheet]['lDEF'][$name];
-    }
-
-    public static function slashJS(string $string): string
-    {
-        return str_replace('\'', '\\\'', $string);
-    }
-
-    protected function getPageRepository(): PageRepository
+    private function getPageRepository(): PageRepository
     {
         return GeneralUtility::makeInstance(PageRepository::class);
     }
 
-    protected function getLogger(): LoggerInterface
+    private function getLogger(): LoggerInterface
     {
         return GeneralUtility::makeInstance(LogManager::class)->getLogger(self::class);
     }
