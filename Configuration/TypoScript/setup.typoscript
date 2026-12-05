@@ -45,7 +45,7 @@ plugin.tx_jfmulticontent_pi1 {
 	}
 	tabKey = TEXT
 	tabKey {
-		value = {register:key}-{register:id}
+		value = {field:key}-{field:id}
 		insertData = 1
 	}
 	accordionWrap {
@@ -185,7 +185,6 @@ plugin.tx_jfmulticontent_pi1 {
 		bookletOptions (
 		)
 		bookletOptionsOverride = 0
-
 		delayDuration = 0
 		autoplayCycle = 0
 
@@ -196,21 +195,21 @@ plugin.tx_jfmulticontent_pi1 {
 			content {
 				table = tt_content
 				select {
-					pidInList.data = register:pid
+					pidInList.field = pid
 					orderBy = sorting
 					where = colPos=0
 					languageField = sys_language_uid
 				}
 			}
 			title = TEXT
-			title.data = register:page_title
+			title.field = page_title
 			rel = COA
 			rel {
-				if.equals.data = register:page_doktype
+				if.equals.field = page_doktype
 				if.value = 3
 				10 = CASE
 				10 {
-					key.data = register:page_urltype
+					key.field = page_urltype
 					1 = TEXT
 					1.value = http://
 					2 = TEXT
@@ -223,7 +222,7 @@ plugin.tx_jfmulticontent_pi1 {
 				}
 				20 = TEXT
 				20 {
-					data = register:page_url
+					field = page_url
 				}
 			}
 		}
@@ -231,22 +230,22 @@ plugin.tx_jfmulticontent_pi1 {
 			content = RECORDS
 			content {
 				tables = tt_content
-				source.data = register:uid
+				source.field = uid
 				dontCheckPid = 1
 			}
 			title = TEXT
-			title.data = register:title
+			title.field = title
 			rel >
 		}
 		irre {
 			content = RECORDS
 			content {
 				tables = tt_content
-				source.data = register:uid
+				source.field = uid
 				dontCheckPid = 1
 			}
 			title = TEXT
-			title.data = register:title
+			title.field = title
 			rel >
 		}
 	}
@@ -286,5 +285,4 @@ plugin.tx_jfmulticontent_pi1 {
 	}
 }
 
-
-
+tt_content.jfmulticontent_plugin = < plugin.tx_jfmulticontent_pi1

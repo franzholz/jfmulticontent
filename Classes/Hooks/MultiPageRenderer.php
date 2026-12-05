@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace JambageCom\Jfmulticontent\Hooks;
@@ -16,7 +17,7 @@ namespace JambageCom\Jfmulticontent\Hooks;
  *  (at your option) any later version.
  *
  *  The GNU General Public License can be found at
- *  http://www.gnu.org/copyleft/gpl.html.
+ *  http://gnu.org.
  *  A copy is found in the textfile GPL.txt and important notices to the license
  *  from the author is found in LICENSE.txt distributed with these scripts.
  *
@@ -28,167 +29,173 @@ namespace JambageCom\Jfmulticontent\Hooks;
  *
  *  This copyright notice MUST APPEAR in all copies of the script!
  ***************************************************************/
-use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
-use TYPO3\CMS\Core\Utility\GeneralUtility;
-use TYPO3\CMS\Core\Utility\VersionNumberUtility;
-use TYPO3\CMS\Core\Log\Logger;
+
+use Psr\Log\LoggerInterface;
 use TYPO3\CMS\Core\Log\LogManager;
 use TYPO3\CMS\Core\Page\AssetCollector;
 use TYPO3\CMS\Core\Page\PageRenderer;
-use TYPO3\CMS\Frontend\Resource\FilePathSanitizer;
-
-
+use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
+use TYPO3\CMS\Core\Utility\PathUtility;
 
 /**
- * This class implements a all needed functions to add Javascripts and Stylesheets to a page
+ * This class implements all needed functions to add JavaScripts and Stylesheets to a page.
  *
  * @author     Juergen Furrer <juergen.furrer@gmail.com>
- * @package    TYPO3
- * @subpackage tx_jfmulticontent
  */
 class MultiPageRenderer
 {
-    public $conf = [];
-    public $extKey = 'jfmulticontent';
-    private $jsFiles = [];
-    private $js = [];
-    private $cssFiles = [];
-    private $cssFilesInc = [];
-    private $css = [];
+    /**
+     * @var array<string, mixed>
+     */
+    public array $conf = [];
+
+    public string $extKey = 'jfmulticontent';
 
     /**
-     * Set the configuration for the pagerenderer
-     * @param array $conf
+     * @var list<string>
      */
-    public function setConf($conf): void
+    private array $jsFiles = [];
+
+    /**
+     * @var list<string>
+     */
+    private array $js = [];
+
+    /**
+     * @var list<string>
+     */
+    private array $cssFiles = [];
+
+    /**
+     * @var list<array{file: string, rule: string}>
+     */
+    private array $cssFilesInc = [];
+
+    /**
+     * @var list<string>
+     */
+    private array $css = [];
+
+    /**
+     * Set the configuration for the PageRenderer.
+     *
+     * @param array<string, mixed> $conf
+     */
+    public function setConf(array $conf): void
     {
         $this->conf = $conf;
     }
 
     /**
-    * Include all defined resources (JS / CSS)
-    *
-    * @return void
-    */
+     * Include all defined resources (JS / CSS).
+     */
     public function addResources(): void
     {
-        $pageRenderer = GeneralUtility::makeInstance(PageRenderer::class) ;
-        // Fix moveJsFromHeaderToFooter (add all scripts to the footer)
-        if ($pageRenderer->getMoveJsFromHeaderToFooter()) {
-            $allJsInFooter = true;
-        } else {
-            $allJsInFooter = false;
-        }
+        $pageRenderer = GeneralUtility::makeInstance(PageRenderer::class);
+        $jsInFooter = (bool)($this->conf['jsInFooter'] ?? false);
+        $jsMinify = (bool)($this->conf['jsMinify'] ?? false);
+        $jsInline = (bool)($this->conf['jsInline'] ?? false);
+        $cssMinify = (bool)($this->conf['cssMinify'] ?? false);
 
-        // add all defined JS files
+        // Add all defined JS files
         if (count($this->jsFiles) > 0) {
             foreach ($this->jsFiles as $jsToLoad) {
                 $file = $this->getPath($jsToLoad);
-                if ($file) {
-                    if ($this->conf['jsInFooter'] || $allJsInFooter) {
-                        $pageRenderer->addJsFooterFile($file, 'text/javascript', $this->conf['jsMinify']);
+                if ($file !== '') {
+                    if ($jsInFooter) {
+                        $pageRenderer->addJsFooterFile($file, 'text/javascript', $jsMinify);
                     } else {
-                        $pageRenderer->addJsFile($file, 'text/javascript', $this->conf['jsMinify']);
+                        $pageRenderer->addJsFile($file, 'text/javascript', $jsMinify);
                     }
                 } else {
-                    $logger = $this->getLogger();
-                    $logger->error('File "' . $jsToLoad . '" does not exist!', []);
+                    $this->getLogger()->error('File "' . $jsToLoad . '" does not exist!');
                 }
             }
         }
-        // add all defined JS script
+
+        // Add all defined JS inline scripts
         if (count($this->js) > 0) {
-            $temp_js = '';
-            foreach ($this->js as $jsToPut) {
-                $temp_js .= $jsToPut;
-            }
-            $conf = [];
-            $conf['jsdata'] = $temp_js;
-            // Add script only once
-            $hash = md5($temp_js);
-            if ($this->conf['jsInline']) {
+            $tempJs = implode('', $this->js);
+            $hash = md5($tempJs);
+            if ($jsInline) {
                 GeneralUtility::makeInstance(AssetCollector::class)
                     ->addInlineJavaScript(
-                        $hash,      // Eindeutiger Identifier (ersetzt den Array-Key)
-                        $temp_js,   // Der eigentliche JavaScript-Code
-                        []          // Optionale Attribute wie ['type' => 'javascript/blocked']
+                        $hash,
+                        $tempJs,
+                        []
                     );
+            } elseif ($jsInFooter) {
+                $pageRenderer->addJsFooterInlineCode($hash, $tempJs, $jsMinify);
             } else {
-                if ($this->conf['jsInFooter'] || $allJsInFooter) {
-                    $pageRenderer->addJsFooterInlineCode($hash, $temp_js, $this->conf['jsMinify']);
-                } else {
-                    $pageRenderer->addJsInlineCode($hash, $temp_js, $this->conf['jsMinify']);
-                }
+                $pageRenderer->addJsInlineCode($hash, $tempJs, $jsMinify);
             }
         }
-        // add all defined CSS files
+
+        // Add all defined CSS files
         if (count($this->cssFiles) > 0) {
             foreach ($this->cssFiles as $cssToLoad) {
-                // Add script only once
                 $file = $this->getPath($cssToLoad);
-                if ($file) {
-                    $pageRenderer->addCssFile($file, 'stylesheet', 'all', '', $this->conf['cssMinify']);
+                if ($file !== '') {
+                    $pageRenderer->addCssFile($file, 'stylesheet', 'all', '', $cssMinify);
                 } else {
-                    $logger = $this->getLogger();
-                    $logger->error('File "' . $cssToLoad . '" does not exist!', []);
+                    $this->getLogger()->error('File "' . $cssToLoad . '" does not exist!');
                 }
             }
         }
-        // add all defined CSS files for IE
+
+        // Add all defined CSS files for IE
         if (count($this->cssFilesInc) > 0) {
             foreach ($this->cssFilesInc as $cssToLoad) {
-                // Add script only once
                 $file = $this->getPath($cssToLoad['file']);
-                if ($file) {
-                    // Theres no possibility to add conditions for IE by pagerenderer, so this will be added in additionalHeaderData
-                    $headerKey = 'cssFile_' . $this->extKey . '_' . $file;
-                    $headerData = '<!--[if ' . $cssToLoad['rule'] . ']><link rel="stylesheet" type="text/css" href="' . $file . '" media="all" /><![endif]-->' . CRLF;
+                if ($file !== '') {
+                    $headerData = '<!--[if ' . $cssToLoad['rule'] . ']><link rel="stylesheet" type="text/css" href="'
+                        . htmlspecialchars($file, ENT_QUOTES | ENT_HTML5)
+                        . '" media="all" /><![endif]-->' . "\n";
                     $pageRenderer->addHeaderData($headerData);
                 } else {
-                    $logger = $this->getLogger();
-                    $logger->error('File "' . $cssToLoad['file'] . '" does not exist!', []);
+                    $this->getLogger()->error('File "' . $cssToLoad['file'] . '" does not exist!');
                 }
             }
         }
-        // add all defined CSS Script
+
+        // Add all defined CSS inline blocks
         if (count($this->css) > 0) {
-            foreach ($this->css as $cssToPut) {
-                $temp_css .= $cssToPut;
-            }
-            $hash = md5($temp_css);
-            $pageRenderer->addCssInlineBlock($hash, $temp_css, $this->conf['cssMinify']);
+            $tempCss = implode('', $this->css);
+            $hash = md5($tempCss);
+            $pageRenderer->addCssInlineBlock($hash, $tempCss, $cssMinify);
         }
     }
 
     /**
-     * Return the webbased path
-     *
-     * @param string $path
-     * return string
+     * Return the web-based public path for an EXT: or relative file reference.
      */
-    public function getPath($path)
+    public function getPath(string $path): string
     {
-        $result = '';
-        if ($path != '') {
-            $sanitizer = GeneralUtility::makeInstance(FilePathSanitizer::class);
-            $result = $sanitizer->sanitize($path);
+        if ($path === '') {
+            return '';
         }
 
-        return $result;
+        if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://') || str_starts_with($path, '//')) {
+            return $path;
+        }
+
+        $absFile = GeneralUtility::getFileAbsFileName($path);
+        if ($absFile === '' || !is_file($absFile)) {
+            return '';
+        }
+
+        return PathUtility::getPublicResourceWebPath($path);
     }
 
     /**
-     * Add additional JS file
-     *
-     * @param string $script
-     * @param boolean $first
-     * @return void
+     * Add additional JS file.
      */
-    public function addJsFile($script = '', $first = false): void
+    public function addJsFile(string $script = '', bool $first = false): void
     {
-        if ($this->getPath($script) && ! in_array($script, $this->jsFiles)) {
-            if ($first === true) {
-                $this->jsFiles = array_merge([$script], $this->jsFiles);
+        if ($this->getPath($script) !== '' && !in_array($script, $this->jsFiles, true)) {
+            if ($first) {
+                array_unshift($this->jsFiles, $script);
             } else {
                 $this->jsFiles[] = $script;
             }
@@ -196,41 +203,31 @@ class MultiPageRenderer
     }
 
     /**
-     * Add JS to header
-     *
-     * @param string $script
-     * @return void
+     * Add JS to header/footer.
      */
-    public function addJS($script = ''): void
+    public function addJS(string $script = ''): void
     {
-        if (! in_array($script, $this->js)) {
+        if ($script !== '' && !in_array($script, $this->js, true)) {
             $this->js[] = $script;
         }
     }
 
     /**
-     * Add additional CSS file
-     *
-     * @param string $script
-     * @return void
+     * Add additional CSS file.
      */
-    public function addCssFile($script = ''): void
+    public function addCssFile(string $script = ''): void
     {
-        if ($this->getPath($script) && !in_array($script, $this->cssFiles)) {
+        if ($this->getPath($script) !== '' && !in_array($script, $this->cssFiles, true)) {
             $this->cssFiles[] = $script;
         }
     }
 
     /**
-     * Add additional CSS file to include into IE only
-     *
-     * @param string $script
-     * @param string $include for example use "lte IE 7"
-     * @return void
+     * Add additional CSS file to include into IE only.
      */
-    public function addCssFileInc($script = '', $include = 'IE'): void
+    public function addCssFileInc(string $script = '', string $include = 'IE'): void
     {
-        if ($this->getPath($script) && ! in_array($script, $this->cssFiles) && $include) {
+        if ($this->getPath($script) !== '' && !in_array($script, $this->cssFiles, true) && $include !== '') {
             $this->cssFilesInc[] = [
                 'file' => $script,
                 'rule' => $include,
@@ -239,40 +236,29 @@ class MultiPageRenderer
     }
 
     /**
-     * Add CSS to header
-     *
-     * @param string $script
-     * @return void
+     * Add CSS to header.
      */
-    public function addCSS($script = ''): void
+    public function addCSS(string $script = ''): void
     {
-        if (! in_array($script, $this->css)) {
+        if ($script !== '' && !in_array($script, $this->css, true)) {
             $this->css[] = $script;
         }
     }
 
     /**
-     * Returns the version of an extension (in 4.4 its possible to this with \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::getExtensionVersion)
-     * @param string $key
-     * @return string
+     * Returns the version of an extension.
      */
-    public function getExtensionVersion($key)
+    public function getExtensionVersion(string $key): string
     {
-        if (! ExtensionManagementUtility::isLoaded($key)) {
+        if (!ExtensionManagementUtility::isLoaded($key)) {
             return '';
         }
-        $_EXTKEY = $key;
-        include(ExtensionManagementUtility::extPath($key) . 'ext_emconf.php');
-        return $EM_CONF[$key]['version'];
+
+        return ExtensionManagementUtility::getExtensionVersion($key);
     }
 
-    /**
-     * @return Logger
-     */
-    protected function getLogger()
+    protected function getLogger(): LoggerInterface
     {
-        /** @var $logger \TYPO3\CMS\Core\Log\Logger */
-        $result = GeneralUtility::makeInstance(LogManager::class)->getLogger(self::class);
-        return $result;
+        return GeneralUtility::makeInstance(LogManager::class)->getLogger(self::class);
     }
 }

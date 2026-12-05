@@ -7,8 +7,8 @@ namespace JambageCom\Jfmulticontent\Upgrades;
 use TYPO3\CMS\Core\Attribute\UpgradeWizard;
 use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
-use TYPO3\CMS\Core\Upgrades\UpgradeWizardInterface;
 use TYPO3\CMS\Core\Upgrades\RepeatableInterface;
+use TYPO3\CMS\Core\Upgrades\UpgradeWizardInterface;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 #[UpgradeWizard('jfmulticontent_pluginListTypeToCTypeUpdate')]
@@ -23,6 +23,8 @@ final class PluginListTypeToCTypeUpdate implements UpgradeWizardInterface, Repea
 
     /**
      * Maps the old list_type identifier to the new modern CType identifier.
+     *
+     * @return array<string, string>
      */
     protected function getListTypeToCTypeMapping(): array
     {
@@ -44,7 +46,7 @@ final class PluginListTypeToCTypeUpdate implements UpgradeWizardInterface, Repea
     /**
      * Strictly required by the UpgradeWizardInterface in TYPO3 13/14.
      *
-     * @return array<class-string<\TYPO3\CMS\Core\Upgrades\UpgradeWizardInterface>>
+     * @return array<class-string<UpgradeWizardInterface>>
      */
     public function getPrerequisites(): array
     {
@@ -89,24 +91,24 @@ final class PluginListTypeToCTypeUpdate implements UpgradeWizardInterface, Repea
         $queryBuilder->getRestrictions()->removeAll();
 
         $count = (int)$queryBuilder
-        ->count('uid')
-        ->from(self::TABLE_CONTENT)
-        ->where(
-            $queryBuilder->expr()->eq('ctype', $queryBuilder->createNamedParameter('list')),
+            ->count('uid')
+            ->from(self::TABLE_CONTENT)
+            ->where(
+                $queryBuilder->expr()->eq('CType', $queryBuilder->createNamedParameter('list')),
                 $queryBuilder->expr()->in(
                     'list_type',
                     $queryBuilder->createNamedParameter($listTypesToUpdate, Connection::PARAM_STR_ARRAY)
                 )
-        )
-        ->executeQuery()
-        ->fetchOne();
+            )
+            ->executeQuery()
+            ->fetchOne();
 
         return $count > 0;
     }
 
     protected function hasBackendUserGroupsToUpdate(): bool
     {
-        if (!$this->columnsExistInBackendUserGroupsTable() || $this->hasNoLegacyBackendGroupsExplicitAllowDenyConfiguration()) {
+        if (!$this->columnsExistInBackendUserGroupsTable()) {
             return false;
         }
 
@@ -124,30 +126,13 @@ final class PluginListTypeToCTypeUpdate implements UpgradeWizardInterface, Repea
         }
 
         $count = (int)$queryBuilder
-        ->count('uid')
-        ->from(self::TABLE_BACKEND_USER_GROUPS)
-        ->where($queryBuilder->expr()->or(...$searchConstraints))
-        ->executeQuery()
-        ->fetchOne();
+            ->count('uid')
+            ->from(self::TABLE_BACKEND_USER_GROUPS)
+            ->where($queryBuilder->expr()->or(...$searchConstraints))
+            ->executeQuery()
+            ->fetchOne();
 
         return $count > 0;
-    }
-
-    protected function hasNoLegacyBackendGroupsExplicitAllowDenyConfiguration(): bool
-    {
-        $queryBuilder = $this->connectionPool->getQueryBuilderForTable(self::TABLE_BACKEND_USER_GROUPS);
-        $queryBuilder->getRestrictions()->removeAll();
-
-        $count = (int)$queryBuilder
-        ->count('uid')
-        ->from(self::TABLE_BACKEND_USER_GROUPS)
-        ->where(
-            $queryBuilder->expr()->like('explicit_allowdeny', $queryBuilder->createNamedParameter('%ALLOW%'))
-        )
-        ->executeQuery()
-        ->fetchOne();
-
-        return $count === 0;
     }
 
     /**
@@ -157,43 +142,50 @@ final class PluginListTypeToCTypeUpdate implements UpgradeWizardInterface, Repea
     {
         $this->updateContentElements();
         $this->updateBackendUserGroups();
+
         return true;
     }
 
-    protected function getContentElementsToUpdate(string|int $listType): array
+    /**
+     * @return array<int, array<string, mixed>>
+     */
+    protected function getContentElementsToUpdate(string $listType): array
     {
         $queryBuilder = $this->connectionPool->getQueryBuilderForTable(self::TABLE_CONTENT);
         $queryBuilder->getRestrictions()->removeAll();
 
         return $queryBuilder
-        ->select('uid')
-        ->from(self::TABLE_CONTENT)
-        ->where(
-            $queryBuilder->expr()->eq('ctype', $queryBuilder->createNamedParameter('list')),
-                $queryBuilder->expr()->eq('list_type', $queryBuilder->createNamedParameter((string)$listType))
-        )
-        ->executeQuery()
-        ->fetchAllAssociative();
+            ->select('uid')
+            ->from(self::TABLE_CONTENT)
+            ->where(
+                $queryBuilder->expr()->eq('CType', $queryBuilder->createNamedParameter('list')),
+                $queryBuilder->expr()->eq('list_type', $queryBuilder->createNamedParameter($listType))
+            )
+            ->executeQuery()
+            ->fetchAllAssociative();
     }
 
-    protected function getBackendUserGroupsToUpdate(string|int $listType): array
+    /**
+     * @return array<int, array<string, mixed>>
+     */
+    protected function getBackendUserGroupsToUpdate(string $listType): array
     {
         $queryBuilder = $this->connectionPool->getQueryBuilderForTable(self::TABLE_BACKEND_USER_GROUPS);
         $queryBuilder->getRestrictions()->removeAll();
 
         return $queryBuilder
-        ->select('uid', 'explicit_allowdeny')
-        ->from(self::TABLE_BACKEND_USER_GROUPS)
-        ->where(
-            $queryBuilder->expr()->like(
-                'explicit_allowdeny',
-                $queryBuilder->createNamedParameter(
-                    '%' . $queryBuilder->escapeLikeWildcards('tt_content:list_type:' . $listType) . '%'
+            ->select('uid', 'explicit_allowdeny')
+            ->from(self::TABLE_BACKEND_USER_GROUPS)
+            ->where(
+                $queryBuilder->expr()->like(
+                    'explicit_allowdeny',
+                    $queryBuilder->createNamedParameter(
+                        '%' . $queryBuilder->escapeLikeWildcards('tt_content:list_type:' . $listType) . '%'
+                    )
                 )
             )
-        )
-        ->executeQuery()
-        ->fetchAllAssociative();
+            ->executeQuery()
+            ->fetchAllAssociative();
     }
 
     protected function updateContentElements(): void
@@ -205,7 +197,7 @@ final class PluginListTypeToCTypeUpdate implements UpgradeWizardInterface, Repea
                 $connection->update(
                     self::TABLE_CONTENT,
                     [
-                        'ctype' => $contentType,
+                        'CType' => $contentType,
                         'list_type' => '',
                     ],
                     ['uid' => (int)$record['uid']]
@@ -220,9 +212,12 @@ final class PluginListTypeToCTypeUpdate implements UpgradeWizardInterface, Repea
 
         foreach ($this->getListTypeToCTypeMapping() as $listType => $contentType) {
             foreach ($this->getBackendUserGroupsToUpdate($listType) as $record) {
-                $fields = GeneralUtility::trimExplode(',', $record['explicit_allowdeny'], true);
+                $fields = GeneralUtility::trimExplode(',', (string)$record['explicit_allowdeny'], true);
                 foreach ($fields as $key => $field) {
-                    if ($field === 'tt_content:list_type:' . $listType) {
+                    if (
+                        $field === 'tt_content:list_type:' . $listType
+                        || $field === 'tt_content:list_type:' . $listType . ':ALLOW'
+                    ) {
                         unset($fields[$key]);
                         $fields[] = 'tt_content:CType:' . $contentType;
                     }
