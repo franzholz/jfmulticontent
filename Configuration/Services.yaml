@@ -4,12 +4,12 @@ services:
     autoconfigure: true
     public: false
 
-  # This automatically registers all classes in the Classes folder,
-  # including your UpgradeWizards via their PHP attributes.
+  # Registers all classes in the Classes folder automatically
+  # (Controller, Services, Hooks, EventListeners and UpgradeWizards via PHP attributes).
   JambageCom\Jfmulticontent\:
-    resource: '../Classes/*'
+    resource: '../Classes'
 
-  # PSR-14 Event Listener registration remains valid for TYPO3 13/14
+  # PSR-14 Event Listener for backend page module preview rendering
   JambageCom\Jfmulticontent\EventListener\PageContentPreviewRenderingListener:
     tags:
       - name: event.listener

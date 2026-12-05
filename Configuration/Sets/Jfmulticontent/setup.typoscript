@@ -1,0 +1,8 @@
+plugin.tx_jfmulticontent_pi1 = USER
+plugin.tx_jfmulticontent_pi1 {
+    userFunc = JambageCom\Jfmulticontent\Controller\MainController->main
+}
+
+tt_content.jfmulticontent_plugin = < plugin.tx_jfmulticontent_pi1
+
+@import 'EXT:jfmulticontent/Configuration/TypoScript/setup.typoscript'
