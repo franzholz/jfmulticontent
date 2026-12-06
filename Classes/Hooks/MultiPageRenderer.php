@@ -147,7 +147,7 @@ class MultiPageRenderer
         // Add all defined CSS files for IE
         if (count($this->cssFilesInc) > 0) {
             foreach ($this->cssFilesInc as $cssToLoad) {
-                $file = $this->getPath($cssToLoad['file']);
+                $file = $this->getPath($cssToLoad['file'], true);
                 if ($file !== '') {
                     $headerData = '<!--[if ' . $cssToLoad['rule'] . ']><link rel="stylesheet" type="text/css" href="'
                         . htmlspecialchars($file, ENT_QUOTES | ENT_HTML5)
@@ -166,11 +166,11 @@ class MultiPageRenderer
             $pageRenderer->addCssInlineBlock($hash, $tempCss, $cssMinify);
         }
     }
-
     /**
-     * Return the web-based public path for an EXT: or relative file reference.
+     * Return a valid resource identifier (EXT:... or URL) for PageRenderer,
+     * or optionally the resolved public web path for raw HTML tags.
      */
-    public function getPath(string $path): string
+    public function getPath(string $path, bool $asWebPath = false): string
     {
         if ($path === '') {
             return '';
@@ -185,7 +185,11 @@ class MultiPageRenderer
             return '';
         }
 
-        return PathUtility::getPublicResourceWebPath($path);
+        if ($asWebPath) {
+            return PathUtility::getPublicResourceWebPath($path);
+        }
+
+        return $path;
     }
 
     /**

@@ -25,6 +25,9 @@ call_user_func(static function (string $extensionKey, string $table): void {
         $extensionKey
     );
 
+    // Ensure CType icon is mapped in typeicon_classes
+    $GLOBALS['TCA'][$table]['ctrl']['typeicon_classes'][$pluginSignature] = 'extensions-jfmulticontent-wizard';
+
     // Attach FlexForm directly to the CType
     ExtensionManagementUtility::addPiFlexFormValue(
         '*',
@@ -50,6 +53,13 @@ call_user_func(static function (string $extensionKey, string $table): void {
                 --palette--;;access,
             --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:extended
         ',
+        'columnsOverrides' => [
+            'pi_flexform' => [
+                'config' => [
+                    'ds' => 'FILE:EXT:' . $extensionKey . '/Configuration/FlexForms/flexform_ds.xml',
+                ],
+            ],
+        ],
     ];
 
     $extensionConfiguration = GeneralUtility::makeInstance(
@@ -137,13 +147,12 @@ call_user_func(static function (string $extensionKey, string $table): void {
             ],
         ],
     ];
-
     if (!empty($extensionConfiguration['useStoragePidOnly'])) {
         $foreignTableWhere = 'AND {#tt_content}.{#pid} = ###PAGE_TSCONFIG_ID### AND {#tt_content}.{#hidden} = 0 AND {#tt_content}.{#deleted} = 0 AND {#tt_content}.{#sys_language_uid} IN (0,-1) ORDER BY tt_content.uid';
 
         $temporaryColumns['tx_jfmulticontent_contents'] = [
             'exclude' => true,
-            'displayCond' => 'FIELD:tx_jfmulticontent_view:IN:content',
+            'displayCond' => 'FIELD:tx_jfmulticontent_view:IN:,content',
             'label' => 'LLL:EXT:' . $extensionKey . '/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.contents',
             'config' => [
                 'type' => 'select',
@@ -173,7 +182,7 @@ call_user_func(static function (string $extensionKey, string $table): void {
     } else {
         $temporaryColumns['tx_jfmulticontent_contents'] = [
             'exclude' => true,
-            'displayCond' => 'FIELD:tx_jfmulticontent_view:IN:content',
+            'displayCond' => 'FIELD:tx_jfmulticontent_view:IN:,content',
             'label' => 'LLL:EXT:' . $extensionKey . '/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.contents',
             'config' => [
                 'type' => 'group',

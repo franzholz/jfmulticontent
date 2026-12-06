@@ -10,4 +10,7 @@ class PageContentPreviewRenderingListener extends PageContentPreviewRenderingLis
 {
     public string $extensionKey = 'jfmulticontent';
     protected string $flexFormFieldName = 'style';
+    protected string $labelPrefix = 'LLL:EXT:jfmulticontent/Resources/Private/Language/locallang.xlf:';
+    protected string $configuredLabelKey = 'cms_layout.style';
+    protected string $notConfiguredLabelKey = 'cms_layout.not_configured';
 }
