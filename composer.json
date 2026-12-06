@@ -1,7 +1,7 @@
 {
   "name": "jambagecom/jfmulticontent",
   "type": "typo3-cms-extension",
-  "description": "Arranges multiple contents into one content element with multiple columns, accordions, tabs, slider, slidedeck, easyAccordion or Booklet for TYPO3 CMS",
+  "description": "Multiple Content - Arranges multiple contents into one content element with multiple columns, accordions, tabs, slider, slidedeck, easyAccordion or Booklet for TYPO3 CMS",
   "keywords": [
     "TYPO3",
     "extension",
@@ -28,21 +28,20 @@
   ],
   "require": {
     "php": "^8.2",
-    "typo3/cms-core": "^12.4 || ^13.4",
-    "jambagecom/div2007": "^2.2"
+    "typo3/cms-backend": "^14.0",
+    "typo3/cms-core": "^14.0",
+    "typo3/cms-frontend": "^14.0",
+    "typo3/cms-install": "^14.0",
+    "jambagecom/div2007": "^2.4"
   },
   "suggest": {
-    "bugfix/patchlayout": "^0.2",
+    "bugfix/patchlayout": "^0.4",
     "quellenform/t3x-lib-jquery": "^4"
   },
   "autoload": {
     "psr-4": {
-      "JambageCom\\Jfmulticontent\\": "Classes"
-    },
-    "classmap": [
-      "Classes",
-      "pi1"
-    ]
+      "JambageCom\\Jfmulticontent\\": "Classes/"
+    }
   },
   "replace": {
     "typo3-ter/jfmulticontent": "self.version"

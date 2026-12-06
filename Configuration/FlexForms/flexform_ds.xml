@@ -1,7 +1,4 @@
 <T3DataStructure>
-	<meta>
-		<langDisable>1</langDisable>
-	</meta>
 	<sheets>
 		<s_general>
 			<ROOT>
@@ -13,8 +10,7 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.style</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>4</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
 							<itemsProcFunc>JambageCom\Jfmulticontent\Hooks\ItemsProcFunc->getStyle</itemsProcFunc>
 						</config>
@@ -29,24 +25,23 @@
 						<config>
 							<type>select</type>
 							<renderType>selectSingle</renderType>
-							<size>3</size>
 							<maxitems>1</maxitems>
 							<default></default>
-							<items type="array">
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.columnOrder.I.0</numIndex>
-									<numIndex index="1"></numIndex>
-									<numIndex index="2">EXT:jfmulticontent/Resources/Public/Icons/selicon_tt_content_tx_jfmulticontent_columnOrder_0.gif</numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.columnOrder.I.0</label>
+									<value></value>
+									<icon>EXT:jfmulticontent/Resources/Public/Icons/selicon_tt_content_tx_jfmulticontent_columnOrder_0.gif</icon>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.columnOrder.I.1</numIndex>
-									<numIndex index="1">1</numIndex>
-									<numIndex index="2">EXT:jfmulticontent/Resources/Public/Icons/selicon_tt_content_tx_jfmulticontent_columnOrder_1.gif</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.columnOrder.I.1</label>
+									<value>1</value>
+									<icon>EXT:jfmulticontent/Resources/Public/Icons/selicon_tt_content_tx_jfmulticontent_columnOrder_1.gif</icon>
 								</numIndex>
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.columnOrder.I.2</numIndex>
-									<numIndex index="1">2</numIndex>
-									<numIndex index="2">EXT:jfmulticontent/Resources/Public/Icons/selicon_tt_content_tx_jfmulticontent_columnOrder_2.gif</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.columnOrder.I.2</label>
+									<value>2</value>
+									<icon>EXT:jfmulticontent/Resources/Public/Icons/selicon_tt_content_tx_jfmulticontent_columnOrder_2.gif</icon>
 								</numIndex>
 							</items>
 						</config>
@@ -57,8 +52,7 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.column1</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>4</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
 							<itemsProcFunc>JambageCom\Jfmulticontent\Hooks\ItemsProcFunc->getClassInner</itemsProcFunc>
 						</config>
@@ -69,8 +63,7 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.column2</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>4</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
 							<itemsProcFunc>JambageCom\Jfmulticontent\Hooks\ItemsProcFunc->getClassInner</itemsProcFunc>
 						</config>
@@ -81,22 +74,20 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.column3</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>4</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
 							<itemsProcFunc>JambageCom\Jfmulticontent\Hooks\ItemsProcFunc->getClassInner</itemsProcFunc>
 						</config>
 					</column3>
 					<column4>
-					<exclude>1</exclude>
-					<displayCond>FIELD:style:IN:4column,5column</displayCond>
-					<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.column4</label>
-					<config>
-						<type>select</type>
-						<renderType>selectSingleBox</renderType>
-						<size>4</size>
-						<maxitems>1</maxitems>
-						<itemsProcFunc>JambageCom\Jfmulticontent\Hooks\ItemsProcFunc->getClassInner</itemsProcFunc>
+						<exclude>1</exclude>
+						<displayCond>FIELD:style:IN:4column,5column</displayCond>
+						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.column4</label>
+						<config>
+							<type>select</type>
+							<renderType>selectSingle</renderType>
+							<maxitems>1</maxitems>
+							<itemsProcFunc>JambageCom\Jfmulticontent\Hooks\ItemsProcFunc->getClassInner</itemsProcFunc>
 						</config>
 					</column4>
 					<column5>
@@ -105,8 +96,7 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.column5</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>4</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
 							<itemsProcFunc>JambageCom\Jfmulticontent\Hooks\ItemsProcFunc->getClassInner</itemsProcFunc>
 						</config>
@@ -117,26 +107,24 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.equalize</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>1</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1">2</numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-									<numIndex index="1">1</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
 								</numIndex>
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-									<numIndex index="1">0</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
 								</numIndex>
 							</items>
 						</config>
 					</equalize>
-
 					<!-- TAB -->
 
 					<tabCollapsible>
@@ -145,21 +133,20 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.tabCollapsible</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>1</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1">2</numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-									<numIndex index="1">1</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
 								</numIndex>
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-									<numIndex index="1">0</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
 								</numIndex>
 							</items>
 						</config>
@@ -182,21 +169,20 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.tabRandomContent</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>1</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1">2</numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-									<numIndex index="1">1</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
 								</numIndex>
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-									<numIndex index="1">0</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
 								</numIndex>
 							</items>
 						</config>
@@ -207,21 +193,20 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.tabEvent</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>1</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1"></numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value></value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.tabEvent.I.1</numIndex>
-									<numIndex index="1">click</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.tabEvent.I.1</label>
+									<value>click</value>
 								</numIndex>
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.tabEvent.I.2</numIndex>
-									<numIndex index="1">mouseover</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.tabEvent.I.2</label>
+									<value>mouseover</value>
 								</numIndex>
 							</items>
 						</config>
@@ -232,25 +217,24 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.tabHeightStyle</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>1</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1"></numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value></value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.tabHeightStyle.I.1</numIndex>
-									<numIndex index="1">auto</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.tabHeightStyle.I.1</label>
+									<value>auto</value>
 								</numIndex>
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.tabHeightStyle.I.2</numIndex>
-									<numIndex index="1">fill</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.tabHeightStyle.I.2</label>
+									<value>fill</value>
 								</numIndex>
-								<numIndex index="3" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.tabHeightStyle.I.3</numIndex>
-									<numIndex index="1">content</numIndex>
+								<numIndex index="3">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.tabHeightStyle.I.3</label>
+									<value>content</value>
 								</numIndex>
 							</items>
 						</config>
@@ -264,7 +248,6 @@
 							<size>6</size>
 							<max>6</max>
 							<default></default>
-							<checkbox>0</checkbox>
 							<eval>nospace</eval>
 						</config>
 					</tabCookieExpires>
@@ -274,21 +257,20 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.tabCookieRoot</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>1</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1">2</numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-									<numIndex index="1">1</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
 								</numIndex>
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-									<numIndex index="1">0</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
 								</numIndex>
 							</items>
 						</config>
@@ -299,25 +281,24 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.tabHideEffect</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>1</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1"></numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value></value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.tabShowEffect.I.1</numIndex>
-									<numIndex index="1">none</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.tabShowEffect.I.1</label>
+									<value>none</value>
 								</numIndex>
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.tabShowEffect.I.2</numIndex>
-									<numIndex index="1">fadeOut</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.tabShowEffect.I.2</label>
+									<value>fadeOut</value>
 								</numIndex>
-								<numIndex index="3" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.tabShowEffect.I.3</numIndex>
-									<numIndex index="1">slideUp</numIndex>
+								<numIndex index="3">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.tabShowEffect.I.3</label>
+									<value>slideUp</value>
 								</numIndex>
 							</items>
 						</config>
@@ -328,61 +309,60 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.tabHideTransition</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>1</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1"></numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value></value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">Swing</numIndex>
-									<numIndex index="1">swing</numIndex>
+								<numIndex index="1">
+									<label>Swing</label>
+									<value>swing</value>
 								</numIndex>
-								<numIndex index="2" type="array">
-									<numIndex index="0">Linear</numIndex>
-									<numIndex index="1">linear</numIndex>
+								<numIndex index="2">
+									<label>Linear</label>
+									<value>linear</value>
 								</numIndex>
-								<numIndex index="3" type="array">
-									<numIndex index="0">Quad</numIndex>
-									<numIndex index="1">Quad</numIndex>
+								<numIndex index="3">
+									<label>Quad</label>
+									<value>Quad</value>
 								</numIndex>
-								<numIndex index="4" type="array">
-									<numIndex index="0">Cubic</numIndex>
-									<numIndex index="1">Cubic</numIndex>
+								<numIndex index="4">
+									<label>Cubic</label>
+									<value>Cubic</value>
 								</numIndex>
-								<numIndex index="5" type="array">
-									<numIndex index="0">Quart</numIndex>
-									<numIndex index="1">Quart</numIndex>
+								<numIndex index="5">
+									<label>Quart</label>
+									<value>Quart</value>
 								</numIndex>
-								<numIndex index="6" type="array">
-									<numIndex index="0">Quint</numIndex>
-									<numIndex index="1">Quint</numIndex>
+								<numIndex index="6">
+									<label>Quint</label>
+									<value>Quint</value>
 								</numIndex>
-								<numIndex index="7" type="array">
-									<numIndex index="0">Sine</numIndex>
-									<numIndex index="1">Sine</numIndex>
+								<numIndex index="7">
+									<label>Sine</label>
+									<value>Sine</value>
 								</numIndex>
-								<numIndex index="8" type="array">
-									<numIndex index="0">Expo</numIndex>
-									<numIndex index="1">Expo</numIndex>
+								<numIndex index="8">
+									<label>Expo</label>
+									<value>Expo</value>
 								</numIndex>
-								<numIndex index="9" type="array">
-									<numIndex index="0">Circ</numIndex>
-									<numIndex index="1">Circ</numIndex>
+								<numIndex index="9">
+									<label>Circ</label>
+									<value>Circ</value>
 								</numIndex>
-								<numIndex index="10" type="array">
-									<numIndex index="0">Back</numIndex>
-									<numIndex index="1">Back</numIndex>
+								<numIndex index="10">
+									<label>Back</label>
+									<value>Back</value>
 								</numIndex>
-								<numIndex index="11" type="array">
-									<numIndex index="0">Bounce</numIndex>
-									<numIndex index="1">Bounce</numIndex>
+								<numIndex index="11">
+									<label>Bounce</label>
+									<value>Bounce</value>
 								</numIndex>
-								<numIndex index="12" type="array">
-									<numIndex index="0">Elastic</numIndex>
-									<numIndex index="1">Elastic</numIndex>
+								<numIndex index="12">
+									<label>Elastic</label>
+									<value>Elastic</value>
 								</numIndex>
 							</items>
 						</config>
@@ -393,25 +373,24 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.tabHideTransitiondir</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>1</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1"></numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value></value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">In</numIndex>
-									<numIndex index="1">In</numIndex>
+								<numIndex index="1">
+									<label>In</label>
+									<value>In</value>
 								</numIndex>
-								<numIndex index="2" type="array">
-									<numIndex index="0">Out</numIndex>
-									<numIndex index="1">Out</numIndex>
+								<numIndex index="2">
+									<label>Out</label>
+									<value>Out</value>
 								</numIndex>
-								<numIndex index="3" type="array">
-									<numIndex index="0">InOut</numIndex>
-									<numIndex index="1">InOut</numIndex>
+								<numIndex index="3">
+									<label>InOut</label>
+									<value>InOut</value>
 								</numIndex>
 							</items>
 						</config>
@@ -421,12 +400,9 @@
 						<displayCond>FIELD:style:=:tab</displayCond>
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.tabHideTransitionduration</label>
 						<config>
-							<type>input</type>
+							<type>number</type>
 							<size>6</size>
-							<max>6</max>
 							<default></default>
-							<checkbox>0</checkbox>
-							<eval>int</eval>
 						</config>
 					</tabHideTransitionduration>
 					<tabShowEffect>
@@ -435,25 +411,24 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.tabShowEffect</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>1</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1"></numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value></value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.tabShowEffect.I.1</numIndex>
-									<numIndex index="1">none</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.tabShowEffect.I.1</label>
+									<value>none</value>
 								</numIndex>
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.tabShowEffect.I.2</numIndex>
-									<numIndex index="1">fadeIn</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.tabShowEffect.I.2</label>
+									<value>fadeIn</value>
 								</numIndex>
-								<numIndex index="3" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.tabShowEffect.I.3</numIndex>
-									<numIndex index="1">slideDown</numIndex>
+								<numIndex index="3">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.tabShowEffect.I.3</label>
+									<value>slideDown</value>
 								</numIndex>
 							</items>
 						</config>
@@ -464,61 +439,60 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.tabShowTransition</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>1</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1"></numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value></value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">Swing</numIndex>
-									<numIndex index="1">swing</numIndex>
+								<numIndex index="1">
+									<label>Swing</label>
+									<value>swing</value>
 								</numIndex>
-								<numIndex index="2" type="array">
-									<numIndex index="0">Linear</numIndex>
-									<numIndex index="1">linear</numIndex>
+								<numIndex index="2">
+									<label>Linear</label>
+									<value>linear</value>
 								</numIndex>
-								<numIndex index="3" type="array">
-									<numIndex index="0">Quad</numIndex>
-									<numIndex index="1">Quad</numIndex>
+								<numIndex index="3">
+									<label>Quad</label>
+									<value>Quad</value>
 								</numIndex>
-								<numIndex index="4" type="array">
-									<numIndex index="0">Cubic</numIndex>
-									<numIndex index="1">Cubic</numIndex>
+								<numIndex index="4">
+									<label>Cubic</label>
+									<value>Cubic</value>
 								</numIndex>
-								<numIndex index="5" type="array">
-									<numIndex index="0">Quart</numIndex>
-									<numIndex index="1">Quart</numIndex>
+								<numIndex index="5">
+									<label>Quart</label>
+									<value>Quart</value>
 								</numIndex>
-								<numIndex index="6" type="array">
-									<numIndex index="0">Quint</numIndex>
-									<numIndex index="1">Quint</numIndex>
+								<numIndex index="6">
+									<label>Quint</label>
+									<value>Quint</value>
 								</numIndex>
-								<numIndex index="7" type="array">
-									<numIndex index="0">Sine</numIndex>
-									<numIndex index="1">Sine</numIndex>
+								<numIndex index="7">
+									<label>Sine</label>
+									<value>Sine</value>
 								</numIndex>
-								<numIndex index="8" type="array">
-									<numIndex index="0">Expo</numIndex>
-									<numIndex index="1">Expo</numIndex>
+								<numIndex index="8">
+									<label>Expo</label>
+									<value>Expo</value>
 								</numIndex>
-								<numIndex index="9" type="array">
-									<numIndex index="0">Circ</numIndex>
-									<numIndex index="1">Circ</numIndex>
+								<numIndex index="9">
+									<label>Circ</label>
+									<value>Circ</value>
 								</numIndex>
-								<numIndex index="10" type="array">
-									<numIndex index="0">Back</numIndex>
-									<numIndex index="1">Back</numIndex>
+								<numIndex index="10">
+									<label>Back</label>
+									<value>Back</value>
 								</numIndex>
-								<numIndex index="11" type="array">
-									<numIndex index="0">Bounce</numIndex>
-									<numIndex index="1">Bounce</numIndex>
+								<numIndex index="11">
+									<label>Bounce</label>
+									<value>Bounce</value>
 								</numIndex>
-								<numIndex index="12" type="array">
-									<numIndex index="0">Elastic</numIndex>
-									<numIndex index="1">Elastic</numIndex>
+								<numIndex index="12">
+									<label>Elastic</label>
+									<value>Elastic</value>
 								</numIndex>
 							</items>
 						</config>
@@ -529,25 +503,24 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.tabShowTransitiondir</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>1</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1"></numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value></value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">In</numIndex>
-									<numIndex index="1">In</numIndex>
+								<numIndex index="1">
+									<label>In</label>
+									<value>In</value>
 								</numIndex>
-								<numIndex index="2" type="array">
-									<numIndex index="0">Out</numIndex>
-									<numIndex index="1">Out</numIndex>
+								<numIndex index="2">
+									<label>Out</label>
+									<value>Out</value>
 								</numIndex>
-								<numIndex index="3" type="array">
-									<numIndex index="0">InOut</numIndex>
-									<numIndex index="1">InOut</numIndex>
+								<numIndex index="3">
+									<label>InOut</label>
+									<value>InOut</value>
 								</numIndex>
 							</items>
 						</config>
@@ -557,12 +530,9 @@
 						<displayCond>FIELD:style:=:tab</displayCond>
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.tabShowTransitionduration</label>
 						<config>
-							<type>input</type>
+							<type>number</type>
 							<size>6</size>
-							<max>6</max>
 							<default></default>
-							<checkbox>0</checkbox>
-							<eval>int</eval>
 						</config>
 					</tabShowTransitionduration>
 
@@ -574,21 +544,20 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.accordionCollapsible</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>3</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1">2</numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-									<numIndex index="1">1</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
 								</numIndex>
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-									<numIndex index="1">0</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
 								</numIndex>
 							</items>
 						</config>
@@ -599,21 +568,20 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.accordionClosed</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>3</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1">2</numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-									<numIndex index="1">1</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
 								</numIndex>
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-									<numIndex index="1">0</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
 								</numIndex>
 							</items>
 						</config>
@@ -623,37 +591,33 @@
 						<displayCond>FIELD:style:=:accordion</displayCond>
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.accordionOpen</label>
 						<config>
-							<type>input</type>
+							<type>number</type>
 							<size>2</size>
-							<max>2</max>
 							<default></default>
-							<checkbox>0</checkbox>
-							<eval>int</eval>
 						</config>
 					</accordionOpen>
 					<accordionRandomContent>
-					<exclude>1</exclude>
-					<displayCond>FIELD:style:=:accordion</displayCond>
-					<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.accordionRandomContent</label>
-					<config>
-						<type>select</type>
-						<renderType>selectSingleBox</renderType>
-						<size>3</size>
-						<maxitems>1</maxitems>
-						<items type="array">
-							<numIndex index="2" type="array">
-								<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-								<numIndex index="1">2</numIndex>
-							</numIndex>
-							<numIndex index="1" type="array">
-								<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-								<numIndex index="1">1</numIndex>
-							</numIndex>
-							<numIndex index="0" type="array">
-								<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-								<numIndex index="1">0</numIndex>
-							</numIndex>
-						</items>
+						<exclude>1</exclude>
+						<displayCond>FIELD:style:=:accordion</displayCond>
+						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.accordionRandomContent</label>
+						<config>
+							<type>select</type>
+							<renderType>selectSingle</renderType>
+							<maxitems>1</maxitems>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
+								</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
+								</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
+								</numIndex>
+							</items>
 						</config>
 					</accordionRandomContent>
 					<accordionEvent>
@@ -662,21 +626,20 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.accordionEvent</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>3</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1"></numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value></value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.accordionEvent.I.1</numIndex>
-									<numIndex index="1">click</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.accordionEvent.I.1</label>
+									<value>click</value>
 								</numIndex>
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.accordionEvent.I.2</numIndex>
-									<numIndex index="1">mouseover</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.accordionEvent.I.2</label>
+									<value>mouseover</value>
 								</numIndex>
 							</items>
 						</config>
@@ -687,25 +650,24 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.accordionHeightStyle</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>4</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1"></numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value></value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.accordionHeightStyle.I.1</numIndex>
-									<numIndex index="1">auto</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.accordionHeightStyle.I.1</label>
+									<value>auto</value>
 								</numIndex>
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.accordionHeightStyle.I.2</numIndex>
-									<numIndex index="1">fill</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.accordionHeightStyle.I.2</label>
+									<value>fill</value>
 								</numIndex>
-								<numIndex index="3" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.accordionHeightStyle.I.3</numIndex>
-									<numIndex index="1">content</numIndex>
+								<numIndex index="3">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.accordionHeightStyle.I.3</label>
+									<value>content</value>
 								</numIndex>
 							</items>
 						</config>
@@ -716,21 +678,20 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.accordionAnimate</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>3</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1">2</numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-									<numIndex index="1">1</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
 								</numIndex>
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-									<numIndex index="1">0</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
 								</numIndex>
 							</items>
 						</config>
@@ -741,61 +702,60 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.accordionTransition</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>4</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1"></numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value></value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">Swing</numIndex>
-									<numIndex index="1">swing</numIndex>
+								<numIndex index="1">
+									<label>Swing</label>
+									<value>swing</value>
 								</numIndex>
-								<numIndex index="2" type="array">
-									<numIndex index="0">Linear</numIndex>
-									<numIndex index="1">linear</numIndex>
+								<numIndex index="2">
+									<label>Linear</label>
+									<value>linear</value>
 								</numIndex>
-								<numIndex index="3" type="array">
-									<numIndex index="0">Quad</numIndex>
-									<numIndex index="1">Quad</numIndex>
+								<numIndex index="3">
+									<label>Quad</label>
+									<value>Quad</value>
 								</numIndex>
-								<numIndex index="4" type="array">
-									<numIndex index="0">Cubic</numIndex>
-									<numIndex index="1">Cubic</numIndex>
+								<numIndex index="4">
+									<label>Cubic</label>
+									<value>Cubic</value>
 								</numIndex>
-								<numIndex index="5" type="array">
-									<numIndex index="0">Quart</numIndex>
-									<numIndex index="1">Quart</numIndex>
+								<numIndex index="5">
+									<label>Quart</label>
+									<value>Quart</value>
 								</numIndex>
-								<numIndex index="6" type="array">
-									<numIndex index="0">Quint</numIndex>
-									<numIndex index="1">Quint</numIndex>
+								<numIndex index="6">
+									<label>Quint</label>
+									<value>Quint</value>
 								</numIndex>
-								<numIndex index="7" type="array">
-									<numIndex index="0">Sine</numIndex>
-									<numIndex index="1">Sine</numIndex>
+								<numIndex index="7">
+									<label>Sine</label>
+									<value>Sine</value>
 								</numIndex>
-								<numIndex index="8" type="array">
-									<numIndex index="0">Expo</numIndex>
-									<numIndex index="1">Expo</numIndex>
+								<numIndex index="8">
+									<label>Expo</label>
+									<value>Expo</value>
 								</numIndex>
-								<numIndex index="9" type="array">
-									<numIndex index="0">Circ</numIndex>
-									<numIndex index="1">Circ</numIndex>
+								<numIndex index="9">
+									<label>Circ</label>
+									<value>Circ</value>
 								</numIndex>
-								<numIndex index="10" type="array">
-									<numIndex index="0">Back</numIndex>
-									<numIndex index="1">Back</numIndex>
+								<numIndex index="10">
+									<label>Back</label>
+									<value>Back</value>
 								</numIndex>
-								<numIndex index="11" type="array">
-									<numIndex index="0">Bounce</numIndex>
-									<numIndex index="1">Bounce</numIndex>
+								<numIndex index="11">
+									<label>Bounce</label>
+									<value>Bounce</value>
 								</numIndex>
-								<numIndex index="12" type="array">
-									<numIndex index="0">Elastic</numIndex>
-									<numIndex index="1">Elastic</numIndex>
+								<numIndex index="12">
+									<label>Elastic</label>
+									<value>Elastic</value>
 								</numIndex>
 							</items>
 						</config>
@@ -806,25 +766,24 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.accordionTransitiondir</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>4</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1"></numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value></value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">In</numIndex>
-									<numIndex index="1">In</numIndex>
+								<numIndex index="1">
+									<label>In</label>
+									<value>In</value>
 								</numIndex>
-								<numIndex index="2" type="array">
-									<numIndex index="0">Out</numIndex>
-									<numIndex index="1">Out</numIndex>
+								<numIndex index="2">
+									<label>Out</label>
+									<value>Out</value>
 								</numIndex>
-								<numIndex index="3" type="array">
-									<numIndex index="0">InOut</numIndex>
-									<numIndex index="1">InOut</numIndex>
+								<numIndex index="3">
+									<label>InOut</label>
+									<value>InOut</value>
 								</numIndex>
 							</items>
 						</config>
@@ -834,15 +793,11 @@
 						<displayCond>FIELD:style:=:accordion</displayCond>
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.accordionTransitionduration</label>
 						<config>
-							<type>input</type>
+							<type>number</type>
 							<size>6</size>
-							<max>6</max>
 							<default></default>
-							<checkbox>0</checkbox>
-							<eval>int</eval>
 						</config>
 					</accordionTransitionduration>
-
 					<!-- SLIDER -->
 
 					<sliderWidth>
@@ -873,21 +828,20 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.sliderResizeContents</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>3</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1">2</numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-									<numIndex index="1">1</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
 								</numIndex>
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-									<numIndex index="1">0</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
 								</numIndex>
 							</items>
 						</config>
@@ -898,13 +852,12 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.sliderTheme</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>4</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1"></numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value></value>
 								</numIndex>
 							</items>
 							<itemsProcFunc>JambageCom\Jfmulticontent\Hooks\ItemsProcFunc->getAnythingSliderThemes</itemsProcFunc>
@@ -916,13 +869,12 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.sliderMode</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>4</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1"></numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value></value>
 								</numIndex>
 							</items>
 							<itemsProcFunc>JambageCom\Jfmulticontent\Hooks\ItemsProcFunc->getAnythingSliderModes</itemsProcFunc>
@@ -933,12 +885,9 @@
 						<displayCond>FIELD:style:=:slider</displayCond>
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.sliderOpen</label>
 						<config>
-							<type>input</type>
+							<type>number</type>
 							<size>2</size>
-							<max>2</max>
 							<default></default>
-							<checkbox>0</checkbox>
-							<eval>int</eval>
 						</config>
 					</sliderOpen>
 					<sliderRandomContent>
@@ -947,21 +896,20 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.sliderRandomContent</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>3</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1">2</numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-									<numIndex index="1">1</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
 								</numIndex>
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-									<numIndex index="1">0</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
 								</numIndex>
 							</items>
 						</config>
@@ -972,21 +920,20 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.sliderHashTags</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>3</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1">2</numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-									<numIndex index="1">1</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
 								</numIndex>
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-									<numIndex index="1">0</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
 								</numIndex>
 							</items>
 						</config>
@@ -997,21 +944,20 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.sliderBuildArrows</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>3</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1">2</numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-									<numIndex index="1">1</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
 								</numIndex>
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-									<numIndex index="1">0</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
 								</numIndex>
 							</items>
 						</config>
@@ -1022,21 +968,20 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.sliderToggleArrows</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>3</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1">2</numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-									<numIndex index="1">1</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
 								</numIndex>
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-									<numIndex index="1">0</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
 								</numIndex>
 							</items>
 						</config>
@@ -1047,21 +992,20 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.sliderNavigation</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>3</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1">2</numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-									<numIndex index="1">1</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
 								</numIndex>
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-									<numIndex index="1">0</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
 								</numIndex>
 							</items>
 						</config>
@@ -1072,21 +1016,20 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.sliderStartStop</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>3</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1">2</numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-									<numIndex index="1">1</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
 								</numIndex>
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-									<numIndex index="1">0</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
 								</numIndex>
 							</items>
 						</config>
@@ -1097,21 +1040,20 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.sliderPanelFromHeader</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>3</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1">2</numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-									<numIndex index="1">1</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
 								</numIndex>
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-									<numIndex index="1">0</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
 								</numIndex>
 							</items>
 						</config>
@@ -1122,21 +1064,20 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.sliderToggleControls</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>3</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1">2</numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-									<numIndex index="1">1</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
 								</numIndex>
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-									<numIndex index="1">0</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
 								</numIndex>
 							</items>
 						</config>
@@ -1147,21 +1088,20 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.sliderAutoStart</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>3</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1">2</numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-									<numIndex index="1">1</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
 								</numIndex>
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-									<numIndex index="1">0</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
 								</numIndex>
 							</items>
 						</config>
@@ -1172,21 +1112,20 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.sliderPauseOnHover</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>3</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1">2</numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-									<numIndex index="1">1</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
 								</numIndex>
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-									<numIndex index="1">0</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
 								</numIndex>
 							</items>
 						</config>
@@ -1197,21 +1136,20 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.sliderAllowRapidChange</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>3</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1">2</numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-									<numIndex index="1">1</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
 								</numIndex>
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-									<numIndex index="1">0</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
 								</numIndex>
 							</items>
 						</config>
@@ -1222,21 +1160,20 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.sliderResumeOnVideoEnd</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>3</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1">2</numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-									<numIndex index="1">1</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
 								</numIndex>
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-									<numIndex index="1">0</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
 								</numIndex>
 							</items>
 						</config>
@@ -1247,21 +1184,20 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.sliderStopAtEnd</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>3</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1">2</numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-									<numIndex index="1">1</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
 								</numIndex>
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-									<numIndex index="1">0</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
 								</numIndex>
 							</items>
 						</config>
@@ -1272,21 +1208,20 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.sliderPlayRtl</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>3</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1">2</numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-									<numIndex index="1">1</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
 								</numIndex>
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-									<numIndex index="1">0</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
 								</numIndex>
 							</items>
 						</config>
@@ -1297,61 +1232,60 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.sliderTransition</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>4</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1"></numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value></value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">Swing</numIndex>
-									<numIndex index="1">swing</numIndex>
+								<numIndex index="1">
+									<label>Swing</label>
+									<value>swing</value>
 								</numIndex>
-								<numIndex index="2" type="array">
-									<numIndex index="0">Linear</numIndex>
-									<numIndex index="1">linear</numIndex>
+								<numIndex index="2">
+									<label>Linear</label>
+									<value>linear</value>
 								</numIndex>
-								<numIndex index="3" type="array">
-									<numIndex index="0">Quad</numIndex>
-									<numIndex index="1">Quad</numIndex>
+								<numIndex index="3">
+									<label>Quad</label>
+									<value>Quad</value>
 								</numIndex>
-								<numIndex index="4" type="array">
-									<numIndex index="0">Cubic</numIndex>
-									<numIndex index="1">Cubic</numIndex>
+								<numIndex index="4">
+									<label>Cubic</label>
+									<value>Cubic</value>
 								</numIndex>
-								<numIndex index="5" type="array">
-									<numIndex index="0">Quart</numIndex>
-									<numIndex index="1">Quart</numIndex>
+								<numIndex index="5">
+									<label>Quart</label>
+									<value>Quart</value>
 								</numIndex>
-								<numIndex index="6" type="array">
-									<numIndex index="0">Quint</numIndex>
-									<numIndex index="1">Quint</numIndex>
+								<numIndex index="6">
+									<label>Quint</label>
+									<value>Quint</value>
 								</numIndex>
-								<numIndex index="7" type="array">
-									<numIndex index="0">Sine</numIndex>
-									<numIndex index="1">Sine</numIndex>
+								<numIndex index="7">
+									<label>Sine</label>
+									<value>Sine</value>
 								</numIndex>
-								<numIndex index="8" type="array">
-									<numIndex index="0">Expo</numIndex>
-									<numIndex index="1">Expo</numIndex>
+								<numIndex index="8">
+									<label>Expo</label>
+									<value>Expo</value>
 								</numIndex>
-								<numIndex index="9" type="array">
-									<numIndex index="0">Circ</numIndex>
-									<numIndex index="1">Circ</numIndex>
+								<numIndex index="9">
+									<label>Circ</label>
+									<value>Circ</value>
 								</numIndex>
-								<numIndex index="10" type="array">
-									<numIndex index="0">Back</numIndex>
-									<numIndex index="1">Back</numIndex>
+								<numIndex index="10">
+									<label>Back</label>
+									<value>Back</value>
 								</numIndex>
-								<numIndex index="11" type="array">
-									<numIndex index="0">Bounce</numIndex>
-									<numIndex index="1">Bounce</numIndex>
+								<numIndex index="11">
+									<label>Bounce</label>
+									<value>Bounce</value>
 								</numIndex>
-								<numIndex index="12" type="array">
-									<numIndex index="0">Elastic</numIndex>
-									<numIndex index="1">Elastic</numIndex>
+								<numIndex index="12">
+									<label>Elastic</label>
+									<value>Elastic</value>
 								</numIndex>
 							</items>
 						</config>
@@ -1362,25 +1296,24 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.sliderTransitiondir</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>4</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1"></numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value></value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">In</numIndex>
-									<numIndex index="1">In</numIndex>
+								<numIndex index="1">
+									<label>In</label>
+									<value>In</value>
 								</numIndex>
-								<numIndex index="2" type="array">
-									<numIndex index="0">Out</numIndex>
-									<numIndex index="1">Out</numIndex>
+								<numIndex index="2">
+									<label>Out</label>
+									<value>Out</value>
 								</numIndex>
-								<numIndex index="3" type="array">
-									<numIndex index="0">InOut</numIndex>
-									<numIndex index="1">InOut</numIndex>
+								<numIndex index="3">
+									<label>InOut</label>
+									<value>InOut</value>
 								</numIndex>
 							</items>
 						</config>
@@ -1390,12 +1323,9 @@
 						<displayCond>FIELD:style:=:slider</displayCond>
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.sliderTransitionduration</label>
 						<config>
-							<type>input</type>
+							<type>number</type>
 							<size>6</size>
-							<max>6</max>
 							<default></default>
-							<checkbox>0</checkbox>
-							<eval>int</eval>
 						</config>
 					</sliderTransitionduration>
 					<sliderAutoplay>
@@ -1404,26 +1334,24 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.sliderAutoplay</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>3</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1">2</numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-									<numIndex index="1">1</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
 								</numIndex>
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-									<numIndex index="1">0</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
 								</numIndex>
 							</items>
 						</config>
 					</sliderAutoplay>
-
 					<!-- SLIDEDECK -->
 
 					<slidedeckHeight>
@@ -1431,12 +1359,9 @@
 						<displayCond>FIELD:style:=:slidedeck</displayCond>
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.slidedeckHeight</label>
 						<config>
-							<type>input</type>
+							<type>number</type>
 							<size>6</size>
-							<max>6</max>
 							<default></default>
-							<checkbox>0</checkbox>
-							<eval>int</eval>
 						</config>
 					</slidedeckHeight>
 					<slidedeckTransition>
@@ -1445,61 +1370,60 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.slidedeckTransition</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>4</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1"></numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value></value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">Swing</numIndex>
-									<numIndex index="1">swing</numIndex>
+								<numIndex index="1">
+									<label>Swing</label>
+									<value>swing</value>
 								</numIndex>
-								<numIndex index="2" type="array">
-									<numIndex index="0">Linear</numIndex>
-									<numIndex index="1">linear</numIndex>
+								<numIndex index="2">
+									<label>Linear</label>
+									<value>linear</value>
 								</numIndex>
-								<numIndex index="3" type="array">
-									<numIndex index="0">Quad</numIndex>
-									<numIndex index="1">Quad</numIndex>
+								<numIndex index="3">
+									<label>Quad</label>
+									<value>Quad</value>
 								</numIndex>
-								<numIndex index="4" type="array">
-									<numIndex index="0">Cubic</numIndex>
-									<numIndex index="1">Cubic</numIndex>
+								<numIndex index="4">
+									<label>Cubic</label>
+									<value>Cubic</value>
 								</numIndex>
-								<numIndex index="5" type="array">
-									<numIndex index="0">Quart</numIndex>
-									<numIndex index="1">Quart</numIndex>
+								<numIndex index="5">
+									<label>Quart</label>
+									<value>Quart</value>
 								</numIndex>
-								<numIndex index="6" type="array">
-									<numIndex index="0">Quint</numIndex>
-									<numIndex index="1">Quint</numIndex>
+								<numIndex index="6">
+									<label>Quint</label>
+									<value>Quint</value>
 								</numIndex>
-								<numIndex index="7" type="array">
-									<numIndex index="0">Sine</numIndex>
-									<numIndex index="1">Sine</numIndex>
+								<numIndex index="7">
+									<label>Sine</label>
+									<value>Sine</value>
 								</numIndex>
-								<numIndex index="8" type="array">
-									<numIndex index="0">Expo</numIndex>
-									<numIndex index="1">Expo</numIndex>
+								<numIndex index="8">
+									<label>Expo</label>
+									<value>Expo</value>
 								</numIndex>
-								<numIndex index="9" type="array">
-									<numIndex index="0">Circ</numIndex>
-									<numIndex index="1">Circ</numIndex>
+								<numIndex index="9">
+									<label>Circ</label>
+									<value>Circ</value>
 								</numIndex>
-								<numIndex index="10" type="array">
-									<numIndex index="0">Back</numIndex>
-									<numIndex index="1">Back</numIndex>
+								<numIndex index="10">
+									<label>Back</label>
+									<value>Back</value>
 								</numIndex>
-								<numIndex index="11" type="array">
-									<numIndex index="0">Bounce</numIndex>
-									<numIndex index="1">Bounce</numIndex>
+								<numIndex index="11">
+									<label>Bounce</label>
+									<value>Bounce</value>
 								</numIndex>
-								<numIndex index="12" type="array">
-									<numIndex index="0">Elastic</numIndex>
-									<numIndex index="1">Elastic</numIndex>
+								<numIndex index="12">
+									<label>Elastic</label>
+									<value>Elastic</value>
 								</numIndex>
 							</items>
 						</config>
@@ -1510,25 +1434,24 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.slidedeckTransitiondir</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>4</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1"></numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value></value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">In</numIndex>
-									<numIndex index="1">In</numIndex>
+								<numIndex index="1">
+									<label>In</label>
+									<value>In</value>
 								</numIndex>
-								<numIndex index="2" type="array">
-									<numIndex index="0">Out</numIndex>
-									<numIndex index="1">Out</numIndex>
+								<numIndex index="2">
+									<label>Out</label>
+									<value>Out</value>
 								</numIndex>
-								<numIndex index="3" type="array">
-									<numIndex index="0">InOut</numIndex>
-									<numIndex index="1">InOut</numIndex>
+								<numIndex index="3">
+									<label>InOut</label>
+									<value>InOut</value>
 								</numIndex>
 							</items>
 						</config>
@@ -1538,12 +1461,9 @@
 						<displayCond>FIELD:style:=:slidedeck</displayCond>
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.slidedeckTransitionduration</label>
 						<config>
-							<type>input</type>
+							<type>number</type>
 							<size>6</size>
-							<max>6</max>
 							<default></default>
-							<checkbox>0</checkbox>
-							<eval>int</eval>
 						</config>
 					</slidedeckTransitionduration>
 					<slidedeckStart>
@@ -1551,12 +1471,9 @@
 						<displayCond>FIELD:style:=:slidedeck</displayCond>
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.slidedeckStart</label>
 						<config>
-							<type>input</type>
+							<type>number</type>
 							<size>2</size>
-							<max>2</max>
 							<default></default>
-							<checkbox>0</checkbox>
-							<eval>int</eval>
 						</config>
 					</slidedeckStart>
 					<slidedeckActivecorner>
@@ -1565,21 +1482,20 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.slidedeckActivecorner</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>3</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1">2</numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-									<numIndex index="1">1</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
 								</numIndex>
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-									<numIndex index="1">0</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
 								</numIndex>
 							</items>
 						</config>
@@ -1590,21 +1506,20 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.slidedeckIndex</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>3</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1">2</numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-									<numIndex index="1">1</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
 								</numIndex>
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-									<numIndex index="1">0</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
 								</numIndex>
 							</items>
 						</config>
@@ -1615,21 +1530,20 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.slidedeckScroll</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>3</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1">2</numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-									<numIndex index="1">1</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
 								</numIndex>
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-									<numIndex index="1">0</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
 								</numIndex>
 							</items>
 						</config>
@@ -1640,21 +1554,20 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.slidedeckKeys</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>3</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1">2</numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-									<numIndex index="1">1</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
 								</numIndex>
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-									<numIndex index="1">0</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
 								</numIndex>
 							</items>
 						</config>
@@ -1665,26 +1578,24 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.slidedeckHidespines</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>3</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1">2</numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-									<numIndex index="1">1</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
 								</numIndex>
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-									<numIndex index="1">0</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
 								</numIndex>
 							</items>
 						</config>
 					</slidedeckHidespines>
-
 					<!-- EASYACCORDION -->
 
 					<easyaccordionSkin>
@@ -1693,13 +1604,12 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.easyaccordionSkin</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>4</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1"></numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value></value>
 								</numIndex>
 							</items>
 							<itemsProcFunc>JambageCom\Jfmulticontent\Hooks\ItemsProcFunc->getEasyaccordionSkin</itemsProcFunc>
@@ -1710,12 +1620,9 @@
 						<displayCond>FIELD:style:=:easyaccordion</displayCond>
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.easyaccordionOpen</label>
 						<config>
-							<type>input</type>
+							<type>number</type>
 							<size>2</size>
-							<max>2</max>
 							<default></default>
-							<checkbox>0</checkbox>
-							<eval>int</eval>
 						</config>
 					</easyaccordionOpen>
 					<easyaccordionWidth>
@@ -1723,12 +1630,9 @@
 						<displayCond>FIELD:style:=:easyaccordion</displayCond>
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.easyaccordionWidth</label>
 						<config>
-							<type>input</type>
+							<type>number</type>
 							<size>6</size>
-							<max>6</max>
 							<default></default>
-							<checkbox>0</checkbox>
-							<eval>int</eval>
 						</config>
 					</easyaccordionWidth>
 					<easyaccordionSlideNum>
@@ -1737,26 +1641,24 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.easyaccordionSlideNum</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>3</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1">2</numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-									<numIndex index="1">1</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
 								</numIndex>
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-									<numIndex index="1">0</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
 								</numIndex>
 							</items>
 						</config>
 					</easyaccordionSlideNum>
-
 					<!-- BOOKLET -->
 
 					<bookletWidth>
@@ -1764,12 +1666,9 @@
 						<displayCond>FIELD:style:=:booklet</displayCond>
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.bookletWidth</label>
 						<config>
-							<type>input</type>
+							<type>number</type>
 							<size>6</size>
-							<max>6</max>
 							<default></default>
-							<checkbox>0</checkbox>
-							<eval>int</eval>
 						</config>
 					</bookletWidth>
 					<bookletHeight>
@@ -1777,12 +1676,9 @@
 						<displayCond>FIELD:style:=:booklet</displayCond>
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.bookletHeight</label>
 						<config>
-							<type>input</type>
+							<type>number</type>
 							<size>6</size>
-							<max>6</max>
 							<default></default>
-							<checkbox>0</checkbox>
-							<eval>int</eval>
 						</config>
 					</bookletHeight>
 					<bookletSpeed>
@@ -1790,12 +1686,9 @@
 						<displayCond>FIELD:style:=:booklet</displayCond>
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.bookletSpeed</label>
 						<config>
-							<type>input</type>
+							<type>number</type>
 							<size>6</size>
-							<max>6</max>
 							<default></default>
-							<checkbox>0</checkbox>
-							<eval>int</eval>
 						</config>
 					</bookletSpeed>
 					<bookletStartingPage>
@@ -1803,12 +1696,9 @@
 						<displayCond>FIELD:style:=:booklet</displayCond>
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.bookletStartingPage</label>
 						<config>
-							<type>input</type>
+							<type>number</type>
 							<size>3</size>
-							<max>3</max>
 							<default></default>
-							<checkbox>0</checkbox>
-							<eval>int</eval>
 						</config>
 					</bookletStartingPage>
 					<bookletRTL>
@@ -1817,21 +1707,20 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.bookletRTL</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>3</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1">2</numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-									<numIndex index="1">1</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
 								</numIndex>
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-									<numIndex index="1">0</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
 								</numIndex>
 							</items>
 						</config>
@@ -1842,61 +1731,60 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.bookletTransition</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>4</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1"></numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value></value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">Swing</numIndex>
-									<numIndex index="1">swing</numIndex>
+								<numIndex index="1">
+									<label>Swing</label>
+									<value>swing</value>
 								</numIndex>
-								<numIndex index="2" type="array">
-									<numIndex index="0">Linear</numIndex>
-									<numIndex index="1">linear</numIndex>
+								<numIndex index="2">
+									<label>Linear</label>
+									<value>linear</value>
 								</numIndex>
-								<numIndex index="3" type="array">
-									<numIndex index="0">Quad</numIndex>
-									<numIndex index="1">Quad</numIndex>
+								<numIndex index="3">
+									<label>Quad</label>
+									<value>Quad</value>
 								</numIndex>
-								<numIndex index="4" type="array">
-									<numIndex index="0">Cubic</numIndex>
-									<numIndex index="1">Cubic</numIndex>
+								<numIndex index="4">
+									<label>Cubic</label>
+									<value>Cubic</value>
 								</numIndex>
-								<numIndex index="5" type="array">
-									<numIndex index="0">Quart</numIndex>
-									<numIndex index="1">Quart</numIndex>
+								<numIndex index="5">
+									<label>Quart</label>
+									<value>Quart</value>
 								</numIndex>
-								<numIndex index="6" type="array">
-									<numIndex index="0">Quint</numIndex>
-									<numIndex index="1">Quint</numIndex>
+								<numIndex index="6">
+									<label>Quint</label>
+									<value>Quint</value>
 								</numIndex>
-								<numIndex index="7" type="array">
-									<numIndex index="0">Sine</numIndex>
-									<numIndex index="1">Sine</numIndex>
+								<numIndex index="7">
+									<label>Sine</label>
+									<value>Sine</value>
 								</numIndex>
-								<numIndex index="8" type="array">
-									<numIndex index="0">Expo</numIndex>
-									<numIndex index="1">Expo</numIndex>
+								<numIndex index="8">
+									<label>Expo</label>
+									<value>Expo</value>
 								</numIndex>
-								<numIndex index="9" type="array">
-									<numIndex index="0">Circ</numIndex>
-									<numIndex index="1">Circ</numIndex>
+								<numIndex index="9">
+									<label>Circ</label>
+									<value>Circ</value>
 								</numIndex>
-								<numIndex index="10" type="array">
-									<numIndex index="0">Back</numIndex>
-									<numIndex index="1">Back</numIndex>
+								<numIndex index="10">
+									<label>Back</label>
+									<value>Back</value>
 								</numIndex>
-								<numIndex index="11" type="array">
-									<numIndex index="0">Bounce</numIndex>
-									<numIndex index="1">Bounce</numIndex>
+								<numIndex index="11">
+									<label>Bounce</label>
+									<value>Bounce</value>
 								</numIndex>
-								<numIndex index="12" type="array">
-									<numIndex index="0">Elastic</numIndex>
-									<numIndex index="1">Elastic</numIndex>
+								<numIndex index="12">
+									<label>Elastic</label>
+									<value>Elastic</value>
 								</numIndex>
 							</items>
 						</config>
@@ -1907,25 +1795,24 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.bookletTransitiondir</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>4</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1"></numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value></value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">In</numIndex>
-									<numIndex index="1">In</numIndex>
+								<numIndex index="1">
+									<label>In</label>
+									<value>In</value>
 								</numIndex>
-								<numIndex index="2" type="array">
-									<numIndex index="0">Out</numIndex>
-									<numIndex index="1">Out</numIndex>
+								<numIndex index="2">
+									<label>Out</label>
+									<value>Out</value>
 								</numIndex>
-								<numIndex index="3" type="array">
-									<numIndex index="0">InOut</numIndex>
-									<numIndex index="1">InOut</numIndex>
+								<numIndex index="3">
+									<label>InOut</label>
+									<value>InOut</value>
 								</numIndex>
 							</items>
 						</config>
@@ -1935,12 +1822,9 @@
 						<displayCond>FIELD:style:=:booklet</displayCond>
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.bookletPagePadding</label>
 						<config>
-							<type>input</type>
+							<type>number</type>
 							<size>6</size>
-							<max>6</max>
 							<default></default>
-							<checkbox>0</checkbox>
-							<eval>int</eval>
 						</config>
 					</bookletPagePadding>
 					<bookletPageNumbers>
@@ -1949,21 +1833,20 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.bookletPageNumbers</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>3</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1">2</numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-									<numIndex index="1">1</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
 								</numIndex>
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-									<numIndex index="1">0</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
 								</numIndex>
 							</items>
 						</config>
@@ -1974,21 +1857,20 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.bookletManual</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>3</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1">2</numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-									<numIndex index="1">1</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
 								</numIndex>
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-									<numIndex index="1">0</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
 								</numIndex>
 							</items>
 						</config>
@@ -1999,21 +1881,20 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.bookletShadows</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>1</size>
-							<maxitems>3</maxitems>
-							<items type="array">
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1">2</numIndex>
+							<renderType>selectSingle</renderType>
+							<maxitems>1</maxitems>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-									<numIndex index="1">1</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
 								</numIndex>
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-									<numIndex index="1">0</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
 								</numIndex>
 							</items>
 						</config>
@@ -2024,21 +1905,20 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.bookletClosed</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>3</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1">2</numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-									<numIndex index="1">1</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
 								</numIndex>
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-									<numIndex index="1">0</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
 								</numIndex>
 							</items>
 						</config>
@@ -2049,21 +1929,20 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.bookletCovers</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>3</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1">2</numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-									<numIndex index="1">1</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
 								</numIndex>
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-									<numIndex index="1">0</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
 								</numIndex>
 							</items>
 						</config>
@@ -2074,21 +1953,20 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.bookletAutoCenter</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>3</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1">2</numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-									<numIndex index="1">1</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
 								</numIndex>
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-									<numIndex index="1">0</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
 								</numIndex>
 							</items>
 						</config>
@@ -2099,21 +1977,20 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.bookletHash</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>3</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1">2</numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-									<numIndex index="1">1</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
 								</numIndex>
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-									<numIndex index="1">0</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
 								</numIndex>
 							</items>
 						</config>
@@ -2124,21 +2001,20 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.bookletKeyboard</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>3</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1">2</numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-									<numIndex index="1">1</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
 								</numIndex>
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-									<numIndex index="1">0</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
 								</numIndex>
 							</items>
 						</config>
@@ -2149,21 +2025,20 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.bookletAuto</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>3</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1">2</numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-									<numIndex index="1">1</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
 								</numIndex>
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-									<numIndex index="1">0</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
 								</numIndex>
 							</items>
 						</config>
@@ -2173,12 +2048,9 @@
 						<displayCond>FIELD:style:=:booklet</displayCond>
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.bookletDelay</label>
 						<config>
-							<type>input</type>
+							<type>number</type>
 							<size>6</size>
-							<max>6</max>
 							<default></default>
-							<checkbox>0</checkbox>
-							<eval>int</eval>
 						</config>
 					</bookletDelay>
 					<bookletOverlays>
@@ -2187,21 +2059,20 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.bookletOverlays</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>3</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1">2</numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-									<numIndex index="1">1</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
 								</numIndex>
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-									<numIndex index="1">0</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
 								</numIndex>
 							</items>
 						</config>
@@ -2212,21 +2083,20 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.bookletArrows</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>3</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1">2</numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-									<numIndex index="1">1</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
 								</numIndex>
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-									<numIndex index="1">0</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
 								</numIndex>
 							</items>
 						</config>
@@ -2237,21 +2107,20 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.bookletArrowsHide</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>3</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1">2</numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-									<numIndex index="1">1</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
 								</numIndex>
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-									<numIndex index="1">0</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
 								</numIndex>
 							</items>
 						</config>
@@ -2262,26 +2131,24 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.bookletHovers</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>3</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1">2</numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-									<numIndex index="1">1</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
 								</numIndex>
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-									<numIndex index="1">0</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
 								</numIndex>
 							</items>
 						</config>
 					</bookletHovers>
-
 					<!-- TYPOSCRIPT -->
 
 					<typoscriptInfo>
@@ -2289,21 +2156,20 @@
 						<displayCond>FIELD:style:=:typoscript</displayCond>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>3</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1">2</numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-									<numIndex index="1">1</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
 								</numIndex>
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-									<numIndex index="1">0</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
 								</numIndex>
 							</items>
 						</config>
@@ -2316,12 +2182,9 @@
 						<displayCond>FIELD:style:IN:slider,slidedeck,easyaccordion</displayCond>
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.autoplayDuration</label>
 						<config>
-							<type>input</type>
+							<type>number</type>
 							<size>6</size>
-							<max>6</max>
 							<default></default>
-							<checkbox>0</checkbox>
-							<eval>int</eval>
 						</config>
 					</delayDuration>
 					<autoplayCycle>
@@ -2330,21 +2193,20 @@
 						<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.tx_jfmulticontent.autoplayCycle</label>
 						<config>
 							<type>select</type>
-							<renderType>selectSingleBox</renderType>
-							<size>3</size>
+							<renderType>selectSingle</renderType>
 							<maxitems>1</maxitems>
-							<items type="array">
-								<numIndex index="2" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</numIndex>
-									<numIndex index="1">2</numIndex>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.from_ts</label>
+									<value>2</value>
 								</numIndex>
-								<numIndex index="1" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</numIndex>
-									<numIndex index="1">1</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.yes</label>
+									<value>1</value>
 								</numIndex>
-								<numIndex index="0" type="array">
-									<numIndex index="0">LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</numIndex>
-									<numIndex index="1">0</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:jfmulticontent/Resources/Private/Language/locallang_db.xlf:tt_content.pi_flexform.no</label>
+									<value>0</value>
 								</numIndex>
 							</items>
 						</config>
@@ -2416,3 +2278,6 @@
 		</s_special>
 	</sheets>
 </T3DataStructure>
+
+
+

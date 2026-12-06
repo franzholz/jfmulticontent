@@ -1,8 +1,9 @@
 <?php
 
+declare(strict_types=1);
+
 namespace JambageCom\Jfmulticontent\Hooks;
 
-use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 /***************************************************************
  *  Copyright notice
  *
@@ -28,54 +29,74 @@ use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
  *
  *  This copyright notice MUST APPEAR in all copies of the script!
  ***************************************************************/
+
+use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
+use TYPO3\CMS\Core\DataHandling\DataHandler as CoreDataHandler;
+use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
+
 /**
- * This class implements a hook to TCEmain to ensure that data is correctly
- * inserted to pages when using TemplaVoilaPlus. It disables automatic TemplaVoilaPlus
- * element referencing for content elements that are part of jfmulticontent post.
- *
- * @author     Juergen Furrer <juergen.furrer@gmail.com>
- * @package    TYPO3
- * @subpackage tx_jfmulticontent
+ * This class implements a hook to DataHandler to ensure that IRRE child content
+ * elements get the configured colPos and are not referenced directly on the page
+ * when using TemplaVoila / TemplaVoilaPlus.
  */
 class DataHandler
 {
+    private const PLUGIN_CTYPE = 'jfmulticontent_plugin';
+
     /**
-     * Checks if the colPos will be manipulated and if TemplaVoilaPlus references should be disabled for this record
+     * Checks if the colPos will be manipulated and if TemplaVoilaPlus references
+     * should be disabled for IRRE child records of jfmulticontent.
      *
-     * @param array $incomingFieldArray
-     * @param string $table
-     * @param integer $id
-     * @param \TYPO3\CMS\Core\DataHandling\DataHandler $pObj
-     * @see tx_templavoila_tcemain::processDatamap_afterDatabaseOperations()
+     * @param array<string, mixed> $incomingFieldArray
      */
-    public function processDatamap_preProcessFieldArray(array &$incomingFieldArray, $table, $id, \TYPO3\CMS\Core\DataHandling\DataHandler &$pObj): void
-    {
-        if (
-            isset($incomingFieldArray['list_type']) &&
-            $incomingFieldArray['list_type'] != 'jfmulticontent_pi1'
-        ) {
-            if (
-                isset($pObj->datamap['tt_content']) &&
-                is_array($pObj->datamap['tt_content'])
-            ) {
-                foreach ($pObj->datamap['tt_content'] as $key => $val) {
-                    if (
-                        $val['list_type'] == 'jfmulticontent_pi1' &&
-                        $val['tx_jfmulticontent_view'] == 'irre'
-                    ) {
-                        // Change the colPos of the IRRE tt_content values
-                        $confArr = $GLOBALS['TYPO3_CONF_VARS']['EXTCONF']['jfmulticontent'];
-                        $incomingFieldArray['colPos'] = $confArr['colPosOfIrreContent'];
-                        // Workaround for TemplaVoilaPlus
-                        if (
-                            ExtensionManagementUtility::isLoaded('templavoilaplus') ||
-                            ExtensionManagementUtility::isLoaded('templavoila')
-                        ) {
-                            $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['tx_templavoilaplus_tcemain']['doNotInsertElementRefsToPage'] = true;
-                            $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['tx_templavoila_tcemain']['doNotInsertElementRefsToPage'] = true;
-                        }
-                    }
+    public function processDatamap_preProcessFieldArray(
+        array &$incomingFieldArray,
+        string $table,
+        string|int $id,
+        CoreDataHandler $pObj
+    ): void {
+        if ($table !== 'tt_content') {
+            return;
+        }
+
+        // Do not alter the parent jfmulticontent_plugin container itself
+        if (($incomingFieldArray['CType'] ?? '') === self::PLUGIN_CTYPE) {
+            return;
+        }
+
+        if (!isset($pObj->datamap['tt_content']) || !is_array($pObj->datamap['tt_content'])) {
+            return;
+        }
+
+        foreach ($pObj->datamap['tt_content'] as $recordUid => $fields) {
+            if (!is_array($fields) || (string)$recordUid === (string)$id) {
+                continue;
+            }
+
+            $isIrreView = ($fields['tx_jfmulticontent_view'] ?? '') === 'irre';
+            $isMatchingCType = !isset($fields['CType']) || $fields['CType'] === self::PLUGIN_CTYPE;
+
+            if ($isIrreView && $isMatchingCType) {
+                $extensionConfiguration = GeneralUtility::makeInstance(
+                    ExtensionConfiguration::class
+                )->get('jfmulticontent');
+
+                if (isset($extensionConfiguration['colPosOfIrreContent'])) {
+                    // Change the colPos of the IRRE tt_content child element
+                    $incomingFieldArray['colPos'] = $extensionConfiguration['colPosOfIrreContent'];
                 }
+
+                // Workaround for TemplaVoilaPlus / TemplaVoila
+                if (
+                    ExtensionManagementUtility::isLoaded('templavoilaplus')
+                    || ExtensionManagementUtility::isLoaded('templavoila')
+                ) {
+                    $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['tx_templavoilaplus_tcemain']['doNotInsertElementRefsToPage'] = true;
+                    $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['tx_templavoila_tcemain']['doNotInsertElementRefsToPage'] = true;
+                }
+
+                break;
             }
         }
     }

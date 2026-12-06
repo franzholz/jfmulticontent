@@ -1,4 +1,15 @@
 services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  # Registers all classes in the Classes folder automatically
+  # (Controller, Services, Hooks, EventListeners and UpgradeWizards via PHP attributes).
+  JambageCom\Jfmulticontent\:
+    resource: '../Classes'
+
+  # PSR-14 Event Listener for backend page module preview rendering
   JambageCom\Jfmulticontent\EventListener\PageContentPreviewRenderingListener:
     tags:
       - name: event.listener
