@@ -219,7 +219,7 @@ final class ContentLoaderService
 
             if (is_array($row)) {
                 if ($languageAspect->getContentId() > 0) {
-                    $row = $pageRepository->getRecordOverlay('tt_content', $row, $languageAspect);
+                    $row = $pageRepository->getLanguageOverlay('tt_content', $row, $languageAspect);
                 } elseif ($versioningWorkspaceId > 0) {
                     $pageRepository->versionOL('tt_content', $row);
                 }
@@ -269,7 +269,7 @@ final class ContentLoaderService
         $versioningWorkspaceId = (int)$context->getPropertyFromAspect('workspace', 'id');
 
         if ($languageAspect->getContentId() > 0) {
-            $row = $pageRepository->getRecordOverlay('tt_content', $row, $languageAspect);
+            $row = $pageRepository->getLanguageOverlay('tt_content', $row, $languageAspect);
         } elseif ($versioningWorkspaceId > 0) {
             $pageRepository->versionOL('tt_content', $row);
         }
