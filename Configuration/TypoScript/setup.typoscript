@@ -285,9 +285,14 @@ plugin.tx_jfmulticontent_pi1 {
 	}
 }
 
+tt_content.jfmulticontent_plugin =< plugin.tx_jfmulticontent_pi1
 
-tt_content.jfmulticontent_plugin =< lib.contentElement
-tt_content.jfmulticontent_plugin {
-	templateName = Generic
-	20 =< plugin.tx_jfmulticontent_pi1
-}
+[ext.isLoaded('fluid_styled_content')]
+	tt_content.jfmulticontent_plugin >
+	tt_content.jfmulticontent_plugin =< lib.contentElement
+	tt_content.jfmulticontent_plugin {
+		templateName = Generic
+		20 =< plugin.tx_jfmulticontent_pi1
+	}
+[END]
+
