@@ -48,7 +48,9 @@
   },
   "extra": {
     "typo3/cms": {
-      "extension-key": "jfmulticontent"
+      "extension-key": "jfmulticontent",
+      "version": "2.17.1",
+      "providesPackages": []
     }
   },
   "require-dev": {

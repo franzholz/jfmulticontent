@@ -1,3 +1,7 @@
+2026-12-08  Franz Holzinger  <franz@ttproducts.de>
+
+	* [FEATURE] #37: Show Appearance tab (frames and appearanceLinks) in plugin content element and render via lib.contentElement
+
 2026-12-05 Franz Holzinger  <franz@ttproducts.de>
 
 	* Compatibility with TYPO3 v14 and PHP 8.2 - 8.5
