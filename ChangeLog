@@ -1,6 +1,11 @@
 2026-12-08  Franz Holzinger  <franz@ttproducts.de>
 
-	* [FEATURE] #37: Show Appearance tab (frames and appearanceLinks) in plugin content element and render via lib.contentElement
+	* [BUGFIX] #36: Add CSP nonce support for inline JavaScript in MultiPageRenderer (Release 2.17.2)
+	* [BUGFIX] #35: Replace removed PageRepository::getRecordOverlay() with getLanguageOverlay() in ContentLoaderService
+
+2026-12-08  Franz Holzinger  <franz@ttproducts.de>
+
+	* [FEATURE] #37: Show Appearance tab (frames and appearanceLinks) in plugin content element and render via lib.contentElement (Release 2.17.1)
 
 2026-12-05 Franz Holzinger  <franz@ttproducts.de>
 
