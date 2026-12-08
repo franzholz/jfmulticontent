@@ -1,5 +1,6 @@
 2026-12-08  Franz Holzinger  <franz@ttproducts.de>
 
+	* [BUGFIX] #37: Only wrap plugin rendering in lib.contentElement when fluid_styled_content is loaded and add optionalDependencies to site set (Release 2.17.3)
 	* [BUGFIX] #36: Add CSP nonce support for inline JavaScript in MultiPageRenderer (Release 2.17.2)
 	* [BUGFIX] #35: Replace removed PageRepository::getRecordOverlay() with getLanguageOverlay() in ContentLoaderService
 

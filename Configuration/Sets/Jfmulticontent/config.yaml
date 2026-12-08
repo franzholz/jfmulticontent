@@ -1,2 +1,4 @@
 name: jambagecom/jfmulticontent
 label: 'Multiple Content (jfmulticontent)'
+optionalDependencies:
+  - typo3/fluid-styled-content
