@@ -123,12 +123,13 @@ class MultiPageRenderer
                     ->addInlineJavaScript(
                         $hash,
                         $tempJs,
-                        []
+                        [],
+                        ['csp' => true]
                     );
             } elseif ($jsInFooter) {
-                $pageRenderer->addJsFooterInlineCode($hash, $tempJs, $jsMinify);
+                $pageRenderer->addJsFooterInlineCode($hash, $tempJs, $jsMinify, false, true);
             } else {
-                $pageRenderer->addJsInlineCode($hash, $tempJs, $jsMinify);
+                $pageRenderer->addJsInlineCode($hash, $tempJs, $jsMinify, false, true);
             }
         }
 
