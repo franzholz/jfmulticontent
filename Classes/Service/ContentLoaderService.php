@@ -170,8 +170,11 @@ final class ContentLoaderService
             }
 
             $row = $pageRepository->getPage($pageUid);
-            if (is_array($row) && $languageAspect->getContentId() > 0) {
-                $row = $pageRepository->getPageOverlay($row, $languageAspect);
+            if (is_array($row) && $languageAspect->getId() > 0) {
+                $overlayRow = $pageRepository->getLanguageOverlay('pages', $row, $languageAspect);
+                if (is_array($overlayRow) && $overlayRow !== []) {
+                    $row = $overlayRow;
+                }
             }
 
             if (is_array($row)) {
