@@ -1,0 +1,4 @@
+# Set default to 0 only if fluid_styled_content was not loaded beforehand
+['{$styles.content.defaultHeaderType}' == '{$styles.content.defaultHeaderType}']
+    styles.content.defaultHeaderType = 0
+[END]
