@@ -1,3 +1,6 @@
+2026-12-18  Franz Holzinger  <franz@ttproducts.de>
+• Fixes #41: Replace invalid TypoScript condition ext.isLoaded('fluid_styled_content') with a fallback constant check for styles.content.defaultHeaderType so appearance settings are loaded in the frontend while keeping fluid_styled_content optional.
+
 2026-12-08  Franz Holzinger  <franz@ttproducts.de>
 
 	* [BUGFIX] #37: Only wrap plugin rendering in lib.contentElement when fluid_styled_content is loaded and add optionalDependencies to site set (Release 2.17.3)
