@@ -9,6 +9,10 @@ services:
   JambageCom\Jfmulticontent\:
     resource: '../Classes'
 
+  # Public services instantiated via GeneralUtility::makeInstance() / callUserFunction()
+  JambageCom\Jfmulticontent\Backend\TsparserExtensionUpdate:
+    public: true
+
   # PSR-14 Event Listener for backend page module preview rendering
   JambageCom\Jfmulticontent\EventListener\PageContentPreviewRenderingListener:
     tags:
