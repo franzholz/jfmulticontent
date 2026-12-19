@@ -1,5 +1,13 @@
+2026-12-19  Franz Holzinger  <franz@ttproducts.de>
+
+	* Make constructor parameter optional in JambageCom\Jfmulticontent\Backend\TsparserExtensionUpdate to support instantiation via GeneralUtility::callUserFunction() without active DI container
+	* Replace $GLOBALS['REQUEST'] with $GLOBALS['TYPO3_REQUEST'] and add null-coalescing fallback for $GLOBALS['BE_USER'] in TsparserExtensionUpdate for TYPO3 14 compatibility
+	* Register JambageCom\Jfmulticontent\Backend\TsparserExtensionUpdate as public service in Configuration/Services.yaml
+	* Add missing imports for ServerRequestInterface and AsAllowedCallable, replace deprecated Result::fetchAll() with fetchAssociative() and replace $GLOBALS['REQUEST'] with $GLOBALS['TYPO3_REQUEST'] in TemplaVoilaPlusController
+
 2026-12-18  Franz Holzinger  <franz@ttproducts.de>
-• Fixes #41: Replace invalid TypoScript condition ext.isLoaded('fluid_styled_content') with a fallback constant check for styles.content.defaultHeaderType so appearance settings are loaded in the frontend while keeping fluid_styled_content optional.
+
+    • Fixes #41: Replace invalid TypoScript condition ext.isLoaded('fluid_styled_content') with a fallback constant check for styles.content.defaultHeaderType so appearance settings are loaded in the frontend while keeping fluid_styled_content optional.
 
 2026-12-08  Franz Holzinger  <franz@ttproducts.de>
 
